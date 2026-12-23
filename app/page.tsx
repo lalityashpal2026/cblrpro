@@ -171,6 +171,10 @@ export default function HomePage() {
 
   async function handleContactSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (!/^[6-9][0-9]{9}$/.test(contactPhoneInput)) {
+      showToast("Please enter a valid 10-digit mobile number.");
+      return;
+    }
     setContactLoading(true);
     try {
       const res = await fetch("/api/contact", {
@@ -612,9 +616,15 @@ export default function HomePage() {
                   <input
                     type="tel"
                     required
-                    placeholder="+91 98XXXXXXXX"
+                    inputMode="numeric"
+                    pattern="[6-9][0-9]{9}"
+                    maxLength={10}
+                    title="Enter a valid 10-digit mobile number"
+                    placeholder="98XXXXXXXX"
                     value={contactPhoneInput}
-                    onChange={(e) => setContactPhoneInput(e.target.value)}
+                    onChange={(e) =>
+                      setContactPhoneInput(e.target.value.replace(/\D/g, "").slice(0, 10))
+                    }
                   />
                 </div>
               </div>

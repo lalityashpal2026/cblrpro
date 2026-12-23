@@ -15,6 +15,10 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Name and phone number are required" }, { status: 400 });
   }
 
+  if (!/^[6-9][0-9]{9}$/.test(phone)) {
+    return NextResponse.json({ error: "Enter a valid 10-digit mobile number" }, { status: 400 });
+  }
+
   const supabase = createClient();
 
   // 1. Always save to Supabase first, so nothing is lost even if email fails

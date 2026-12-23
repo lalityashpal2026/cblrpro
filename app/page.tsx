@@ -250,8 +250,50 @@ export default function HomePage() {
     action();
   }
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "EducationalOrganization",
+        "@id": "https://cblrexam.com/#organization",
+        name: "Aspire Academy",
+        alternateName: "CBLR Exam — Aspire Academy",
+        url: "https://cblrexam.com",
+        description:
+          "Aspire Academy offers a CBLR (Customs Broker Licence Regulations) exam test series for the Customs Broker / CHA licence exam, including sectional tests, full-length mocks, and previous year questions.",
+        email: contactEmail,
+        ...(contactPhone ? { telephone: contactPhone } : {}),
+        ...(officeAddress ? { address: { "@type": "PostalAddress", streetAddress: officeAddress } } : {}),
+        sameAs: [igLink, tgLink, ytLink].filter(Boolean),
+      },
+      {
+        "@type": "Course",
+        name: "CBLR Exam 2027 Test Series",
+        description:
+          "Sectional tests, full-length combined mock exams, and previous year CBLR / Customs Broker (CHA) licence exam questions with instant results and answer review.",
+        provider: {
+          "@type": "EducationalOrganization",
+          name: "Aspire Academy",
+          sameAs: "https://cblrexam.com",
+        },
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: FAQS.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="cblr-landing">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
       {/* Header / Navigation */}
       <header className="lp-navbar">
         <div className="lp-container lp-nav-inner">

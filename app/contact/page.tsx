@@ -1,5 +1,12 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Contact Us",
+  description:
+    "Contact Aspire Academy for the CBLR exam (Customs Broker Licence Regulations) test series — phone, email, and office address.",
+};
 
 export default function ContactPage() {
   return (

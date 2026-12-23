@@ -165,6 +165,7 @@ export default function HomePage() {
 
   // ---------- Contact form ----------
   const [contactName, setContactName] = useState("");
+  const [contactCountryCode, setContactCountryCode] = useState("+91");
   const [contactPhoneInput, setContactPhoneInput] = useState("");
   const [contactMsg, setContactMsg] = useState("");
   const [contactLoading, setContactLoading] = useState(false);
@@ -182,7 +183,7 @@ export default function HomePage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: contactName,
-          phone: contactPhoneInput,
+          phone: contactCountryCode + contactPhoneInput,
           message: contactMsg,
         }),
       });
@@ -613,19 +614,33 @@ export default function HomePage() {
                 </div>
                 <div className="lp-form-group">
                   <label>WhatsApp / Phone Number</label>
-                  <input
-                    type="tel"
-                    required
-                    inputMode="numeric"
-                    pattern="[6-9][0-9]{9}"
-                    maxLength={10}
-                    title="Enter a valid 10-digit mobile number"
-                    placeholder="98XXXXXXXX"
-                    value={contactPhoneInput}
-                    onChange={(e) =>
-                      setContactPhoneInput(e.target.value.replace(/\D/g, "").slice(0, 10))
-                    }
-                  />
+                  <div style={{ display: "flex", gap: 8 }}>
+                    <select
+                      value={contactCountryCode}
+                      onChange={(e) => setContactCountryCode(e.target.value)}
+                      style={{ flex: "0 0 auto", width: 90 }}
+                    >
+                      <option value="+91">+91 (India)</option>
+                      <option value="+1">+1 (US/Canada)</option>
+                      <option value="+44">+44 (UK)</option>
+                      <option value="+971">+971 (UAE)</option>
+                      <option value="+977">+977 (Nepal)</option>
+                    </select>
+                    <input
+                      type="tel"
+                      required
+                      inputMode="numeric"
+                      pattern="[6-9][0-9]{9}"
+                      maxLength={10}
+                      title="Enter a valid 10-digit mobile number"
+                      placeholder="98XXXXXXXX"
+                      value={contactPhoneInput}
+                      onChange={(e) =>
+                        setContactPhoneInput(e.target.value.replace(/\D/g, "").slice(0, 10))
+                      }
+                      style={{ flex: 1 }}
+                    />
+                  </div>
                 </div>
               </div>
               <div className="lp-form-group">

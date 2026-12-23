@@ -183,7 +183,16 @@ export default function HomePage() {
         }),
       });
       if (res.ok) {
-        showToast("Request received! Our mentor will contact you shortly.");
+        const data = await res.json().catch(() => ({}));
+        if (data.emailed) {
+          showToast("Request received! Our mentor will contact you shortly.");
+        } else {
+          // TEMPORARY: show the raw email-debug info so the exact Web3Forms
+          // error reason is visible on screen — remove once email is confirmed working.
+          showToast(
+            "Saved, but email did not send. Debug: " + JSON.stringify(data.emailDebug)
+          );
+        }
         setContactName("");
         setContactPhoneInput("");
         setContactMsg("");
@@ -619,7 +628,7 @@ export default function HomePage() {
                 ></textarea>
               </div>
               <button type="submit" disabled={contactLoading} className="lp-btn lp-btn-primary">
-                {contactLoading ? "Bhej Rahe Hain..." : "Request Callback"}
+                {contactLoading ? "Sending..." : "Request Callback"}
               </button>
             </form>
 

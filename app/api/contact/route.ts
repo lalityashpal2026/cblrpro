@@ -29,8 +29,9 @@ export async function POST(request: Request) {
   }
 
   // 2. Try to email it too (not fatal if this fails — data is already saved above)
-  const accessKey = process.env.WEB3FORMS_ACCESS_KEY;
+  const accessKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
   let emailed = false;
+  let emailDebug: any = null;
 
   if (accessKey) {
     try {
@@ -48,10 +49,16 @@ export async function POST(request: Request) {
       });
       const emailData = await emailRes.json();
       emailed = !!emailData.success;
-    } catch {
+      emailDebug = emailData;
+    } catch (e: any) {
       emailed = false;
+      emailDebug = { fetchError: e.message };
     }
+  } else {
+    emailDebug = { reason: "WEB3FORMS_ACCESS_KEY not set" };
   }
 
-  return NextResponse.json({ success: true, emailed });
+  // TEMPORARY: emailDebug is returned here only to diagnose why email delivery
+  // isn't working — remove this once it's confirmed working.
+  return NextResponse.json({ success: true, emailed, emailDebug });
 }

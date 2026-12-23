@@ -66,12 +66,12 @@ export default async function DashboardPage() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-2xl font-bold text-slate-900">
-              Namaste, {profile?.full_name || "Student"} 👋
+              Welcome, {profile?.full_name || "Student"} 👋
             </h1>
             <p className="mt-1 text-sm text-slate-500">
               {hasAccess
-                ? `Aapka plan (${(activeSubs || []).map((s) => s.plan_name).join(", ")}) ${new Date(latestExpiry).toLocaleDateString("en-IN")} tak active hai.`
-                : "Abhi aapka koi active plan nahi hai."}
+                ? `Your plan (${(activeSubs || []).map((s) => s.plan_name).join(", ")}) is active until ${new Date(latestExpiry).toLocaleDateString("en-IN")}.`
+                : "You don't have an active plan right now."}
             </p>
           </div>
           <LogoutButton />
@@ -80,23 +80,23 @@ export default async function DashboardPage() {
         {!hasAccess && (
           <div className="card mt-6 flex flex-col items-start gap-4 border-amber-200 bg-amber-50 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-semibold text-amber-900">Koi Plan Activate Kijiye</h3>
+              <h3 className="font-semibold text-amber-900">Activate A Plan</h3>
               <p className="mt-1 text-sm text-amber-800">
-                F-Card Pro Batch ya G-Card Fast-Track lekar sabhi tests khol dijiye.
+                Get F-Card Pro Batch or G-Card Fast-Track to unlock all tests.
               </p>
             </div>
             <Link href="/#pricing" className="btn-primary whitespace-nowrap">
-              Plans Dekhein
+              View Plans
             </Link>
           </div>
         )}
 
         <div className="mt-8">
-          <h2 className="text-lg font-semibold text-slate-900">Aapke Tests</h2>
+          <h2 className="text-lg font-semibold text-slate-900">Your Tests</h2>
 
           {!hasAccess ? (
             <p className="mt-3 text-sm text-slate-500">
-              Plan activate karne ke baad yahan sabhi tests dikhenge.
+              Once you activate a plan, all tests will show up here.
             </p>
           ) : tests.length > 0 ? (
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -124,7 +124,7 @@ export default async function DashboardPage() {
                       href={`/test/${test.id}`}
                       className="btn-primary mt-4 w-full"
                     >
-                      {bestAttempt ? "Dobara Dein" : "Test Shuru Karein"}
+                      {bestAttempt ? "Retake Test" : "Start Test"}
                     </Link>
                   </div>
                 );
@@ -132,7 +132,7 @@ export default async function DashboardPage() {
             </div>
           ) : (
             <p className="mt-3 text-sm text-slate-500">
-              Abhi koi test upload nahi hua hai. Jald hi tests aa jayenge.
+              No tests have been uploaded yet. New tests are coming soon.
             </p>
           )}
         </div>

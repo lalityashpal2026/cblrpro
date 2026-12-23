@@ -49,7 +49,7 @@ export default function TestRunner({
     } else {
       setSubmitting(false);
       submittedRef.current = false;
-      alert("Submit karne mein dikkat aayi. Dobara koshish kijiye.");
+      alert("There was a problem submitting. Please try again.");
     }
   }, [answers, router, test.id]);
 
@@ -142,25 +142,25 @@ export default function TestRunner({
               disabled={currentIndex === 0}
               className="btn-secondary disabled:opacity-40"
             >
-              ← Pichla
+              ← Previous
             </button>
 
             {currentIndex === questions.length - 1 ? (
               <button
                 onClick={() => {
-                  if (confirm("Kya aap test submit karna chahte hain?")) handleSubmit();
+                  if (confirm("Are you sure you want to submit the test?")) handleSubmit();
                 }}
                 disabled={submitting}
                 className="btn-primary bg-green-600 hover:bg-green-700"
               >
-                {submitting ? "Submit Ho Raha Hai..." : "Test Submit Karein"}
+                {submitting ? "Submitting..." : "Submit Test"}
               </button>
             ) : (
               <button
                 onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
                 className="btn-primary"
               >
-                Agla →
+                Next →
               </button>
             )}
           </div>
@@ -168,7 +168,7 @@ export default function TestRunner({
 
         {/* Question palette */}
         <div className="card h-fit p-5">
-          <h3 className="text-sm font-semibold text-slate-900">Sawalon Ki Soochi</h3>
+          <h3 className="text-sm font-semibold text-slate-900">Question Palette</h3>
           <div className="mt-4 grid grid-cols-6 gap-2 lg:grid-cols-5">
             {questions.map((q, idx) => {
               const answered = !!answers[q.id];
@@ -203,12 +203,12 @@ export default function TestRunner({
 
           <button
             onClick={() => {
-              if (confirm("Kya aap test submit karna chahte hain?")) handleSubmit();
+              if (confirm("Are you sure you want to submit the test?")) handleSubmit();
             }}
             disabled={submitting}
             className="btn-primary mt-6 w-full bg-green-600 hover:bg-green-700"
           >
-            {submitting ? "Submit Ho Raha Hai..." : "Test Submit Karein"}
+            {submitting ? "Submitting..." : "Submit Test"}
           </button>
         </div>
       </div>

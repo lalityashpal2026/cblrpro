@@ -26,7 +26,7 @@ export default function NewTestPage() {
 
     setLoading(false);
     if (!res.ok) {
-      setError(data.error || "Kuch gadbad ho gayi");
+      setError(data.error || "Something went wrong");
       return;
     }
 
@@ -35,18 +35,18 @@ export default function NewTestPage() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="text-2xl font-bold text-slate-900">Naya Test Banaiye</h1>
+      <h1 className="text-2xl font-bold text-slate-900">Create New Test</h1>
 
       <form onSubmit={handleSubmit} className="card mt-6 space-y-4 p-6">
         <div>
-          <label className="label-field">Test Ka Naam</label>
+          <label className="label-field">Test Name</label>
           <input
             type="text"
             required
             className="input-field"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="Jaise: Section A - Customs Act Basics"
+            placeholder="e.g. Section A - Customs Act Basics"
           />
         </div>
 
@@ -64,15 +64,15 @@ export default function NewTestPage() {
         </div>
 
         <div>
-          <label className="label-field">Ye Test Kis Plan Walon Ko Dikhega</label>
+          <label className="label-field">Which Plan Can See This Test</label>
           <select
             className="input-field"
             value={examType}
             onChange={(e) => setExamType(e.target.value)}
           >
-            <option value="both">Dono (F-Card aur G-Card)</option>
-            <option value="fcard">Sirf F-Card Pro Batch Walon Ko</option>
-            <option value="gcard">Sirf G-Card Fast-Track Walon Ko</option>
+            <option value="both">Both (F-Card and G-Card)</option>
+            <option value="fcard">F-Card Pro Batch Only</option>
+            <option value="gcard">G-Card Fast-Track Only</option>
           </select>
         </div>
 
@@ -86,13 +86,13 @@ export default function NewTestPage() {
             value={duration}
             onChange={(e) => setDuration(Number(e.target.value))}
           />
-          <p className="mt-1 text-xs text-slate-400">Combined test ke liye 150 minutes (2.5 ghante) sahi rahega.</p>
+          <p className="mt-1 text-xs text-slate-400">150 minutes (2.5 hours) is right for a combined test.</p>
         </div>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 
         <button type="submit" disabled={loading} className="btn-primary w-full">
-          {loading ? "Ban Raha Hai..." : "Test Banaiye → Aage Sawaal Jodiye"}
+          {loading ? "Creating..." : "Create Test → Add Questions Next"}
         </button>
       </form>
     </div>

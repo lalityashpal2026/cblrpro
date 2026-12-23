@@ -35,7 +35,7 @@ export default function AuthModal({
     });
     setLoading(false);
     if (error) {
-      setError("Email ya password galat hai.");
+      setError("Incorrect email or password.");
       return;
     }
     onClose();
@@ -68,9 +68,9 @@ export default function AuthModal({
 
         {signupDone ? (
           <div>
-            <h3>Email Check Kijiye</h3>
+            <h3>Check Your Email</h3>
             <p style={{ marginTop: 10, color: "var(--muted)" }}>
-              Humne {signupEmail} par verification link bheja hai. Link par click karke login kar lijiye.
+              We&apos;ve sent a verification link to {signupEmail}. Click it, then log in.
             </p>
             <button
               className="lp-btn lp-btn-primary lp-btn-block"
@@ -80,7 +80,7 @@ export default function AuthModal({
                 setMode("login");
               }}
             >
-              Login Karein
+              Login
             </button>
           </div>
         ) : (
@@ -127,7 +127,7 @@ export default function AuthModal({
                 </div>
                 {error && <p style={{ color: "var(--danger)", fontSize: "0.88rem", marginBottom: 10 }}>{error}</p>}
                 <button type="submit" disabled={loading} className="lp-btn lp-btn-primary lp-btn-block">
-                  {loading ? "Login Ho Raha Hai..." : "Login to Dashboard"}
+                  {loading ? "Logging In..." : "Login to Dashboard"}
                 </button>
               </form>
             ) : (
@@ -166,7 +166,7 @@ export default function AuthModal({
                 </div>
                 {error && <p style={{ color: "var(--danger)", fontSize: "0.88rem", marginBottom: 10 }}>{error}</p>}
                 <button type="submit" disabled={loading} className="lp-btn lp-btn-primary lp-btn-block">
-                  {loading ? "Account Ban Raha Hai..." : "Sign Up Free"}
+                  {loading ? "Creating Account..." : "Sign Up Free"}
                 </button>
               </form>
             )}

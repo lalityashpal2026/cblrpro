@@ -17,7 +17,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
   }>;
 
   if (!questions || questions.length === 0) {
-    return NextResponse.json({ error: "Koi sawaal nahi mila" }, { status: 400 });
+    return NextResponse.json({ error: "No questions found" }, { status: 400 });
   }
 
   const { data: existing } = await supabase

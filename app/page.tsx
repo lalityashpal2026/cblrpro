@@ -188,10 +188,10 @@ export default function HomePage() {
         setContactPhoneInput("");
         setContactMsg("");
       } else {
-        showToast("Kuch gadbad ho gayi. Dobara koshish kijiye.");
+        showToast("Something went wrong. Please try again.");
       }
     } catch {
-      showToast("Network error. Dobara koshish kijiye.");
+      showToast("Network error. Please try again.");
     }
     setContactLoading(false);
   }

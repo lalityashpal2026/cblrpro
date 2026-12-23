@@ -13,15 +13,15 @@ type Question = {
   correct_option: string;
 };
 
-const SAMPLE_FORMAT = `Q: Customs Broker License kitne saal ke liye valid hoti hai?
-A: 1 saal
-B: 5 saal
-C: 10 saal
-D: Hamesha ke liye
+const SAMPLE_FORMAT = `Q: How many years is a Customs Broker License valid for?
+A: 1 year
+B: 5 years
+C: 10 years
+D: Forever
 Correct: C
-Explanation: Regulation ke anusaar license 10 saal ke liye valid hoti hai.
+Explanation: As per the regulation, the license is valid for 10 years.
 
-Q: CBLR ka pura naam kya hai?
+Q: What does CBLR stand for?
 A: Customs Broker Licensing Regulation
 B: Central Board Licensing Rule
 C: Customs Business License Rule
@@ -55,11 +55,11 @@ function parseQuestions(raw: string) {
     const explanation = get("Explanation:");
 
     if (!question_text || !option_a || !option_b || !option_c || !option_d || !correct_option) {
-      errors.push(`Block ${i + 1}: kuch field missing hai, check kariye.`);
+      errors.push(`Block ${i + 1}: a field is missing, please check.`);
       continue;
     }
     if (!["A", "B", "C", "D"].includes(correct_option)) {
-      errors.push(`Block ${i + 1}: Correct ka value A, B, C ya D hona chahiye.`);
+      errors.push(`Block ${i + 1}: "Correct" must be A, B, C or D.`);
       continue;
     }
 
@@ -121,7 +121,7 @@ export default function ManageQuestionsPage() {
 
     setSubmitting(false);
     if (res.ok) {
-      setMessage(`✅ ${data.added} sawaal jud gaye!`);
+      setMessage(`✅ ${data.added} question(s) added!`);
       setRawText("");
       setParsedPreview([]);
       loadData();
@@ -133,10 +133,10 @@ export default function ManageQuestionsPage() {
   return (
     <div>
       <h1 className="text-2xl font-bold text-slate-900">
-        Sawaal Jodiye — {testTitle}
+        Add Questions — {testTitle}
       </h1>
       <p className="mt-1 text-sm text-slate-500">
-        Neeche diye gaye format mein apne sawaal paste kariye. Har sawaal ke beech ek khaali line choriye.
+        Paste your questions below in the given format. Leave one blank line between each question.
       </p>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
@@ -147,7 +147,7 @@ export default function ManageQuestionsPage() {
               onClick={() => setRawText(SAMPLE_FORMAT)}
               className="text-xs font-medium text-brand-600 hover:underline"
             >
-              Sample Bhariye
+              Fill Sample
             </button>
           </div>
           <pre className="mt-3 overflow-x-auto rounded-lg bg-slate-900 p-4 text-xs text-slate-100">
@@ -156,7 +156,7 @@ export default function ManageQuestionsPage() {
         </div>
 
         <div className="card p-5">
-          <h3 className="text-sm font-semibold text-slate-900">Apne Sawaal Yahan Paste Kariye</h3>
+          <h3 className="text-sm font-semibold text-slate-900">Paste Your Questions Here</h3>
           <textarea
             className="input-field mt-3 h-64 font-mono text-xs"
             value={rawText}
@@ -164,14 +164,14 @@ export default function ManageQuestionsPage() {
             placeholder="Q: ...\nA: ...\nB: ...\nC: ...\nD: ...\nCorrect: A"
           />
           <button onClick={handlePreview} className="btn-secondary mt-3 w-full">
-            Preview Dekhiye
+            Preview
           </button>
         </div>
       </div>
 
       {parseErrors.length > 0 && (
         <div className="card mt-6 border-red-200 bg-red-50 p-4">
-          <h3 className="text-sm font-semibold text-red-800">Kuch Dikkatein Mili:</h3>
+          <h3 className="text-sm font-semibold text-red-800">Some Issues Found:</h3>
           <ul className="mt-2 list-inside list-disc text-sm text-red-700">
             {parseErrors.map((e, i) => (
               <li key={i}>{e}</li>
@@ -184,17 +184,17 @@ export default function ManageQuestionsPage() {
         <div className="card mt-6 p-5">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-slate-900">
-              Preview: {parsedPreview.length} sawaal milein
+              Preview: {parsedPreview.length} question(s) found
             </h3>
             <button onClick={handleUpload} disabled={submitting} className="btn-primary">
-              {submitting ? "Jod Rahe Hain..." : "Sabhi Sawaal Jodiye"}
+              {submitting ? "Adding..." : "Add All Questions"}
             </button>
           </div>
           <div className="mt-4 max-h-80 space-y-3 overflow-y-auto">
             {parsedPreview.map((q, i) => (
               <div key={i} className="rounded-lg border border-slate-200 p-3 text-sm">
                 <p className="font-medium text-slate-900">{i + 1}. {q.question_text}</p>
-                <p className="mt-1 text-xs text-green-700">Sahi Jawab: {q.correct_option}</p>
+                <p className="mt-1 text-xs text-green-700">Correct Answer: {q.correct_option}</p>
               </div>
             ))}
           </div>
@@ -207,13 +207,13 @@ export default function ManageQuestionsPage() {
 
       <div className="mt-8">
         <h2 className="text-lg font-semibold text-slate-900">
-          Is Test Mein Pehle Se Mojood Sawaal ({existingQuestions.length})
+          Existing Questions In This Test ({existingQuestions.length})
         </h2>
         <div className="mt-4 space-y-2">
           {existingQuestions.map((q, i) => (
             <div key={q.id} className="card p-4 text-sm">
               <p className="font-medium text-slate-900">{i + 1}. {q.question_text}</p>
-              <p className="mt-1 text-xs text-slate-500">Sahi Jawab: {q.correct_option}</p>
+              <p className="mt-1 text-xs text-slate-500">Correct Answer: {q.correct_option}</p>
             </div>
           ))}
         </div>

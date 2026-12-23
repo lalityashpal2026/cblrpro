@@ -46,12 +46,12 @@ export default function SignupPage() {
         <main className="container-page flex min-h-[60vh] items-center justify-center py-16">
           <div className="card max-w-md p-8 text-center">
             <div className="text-4xl">📧</div>
-            <h1 className="mt-4 text-xl font-bold text-slate-900">Email Check Kijiye</h1>
+            <h1 className="mt-4 text-xl font-bold text-slate-900">Check Your Email</h1>
             <p className="mt-2 text-sm text-slate-500">
-              Humne {email} par ek verification link bheja hai. Us par click karke apna account activate kar lijiye, phir login kijiye.
+              We&apos;ve sent a verification link to {email}. Click it to activate your account, then log in.
             </p>
             <Link href="/login" className="btn-primary mt-6 inline-flex">
-              Login Page Par Jaayein
+              Go To Login
             </Link>
           </div>
         </main>
@@ -65,19 +65,19 @@ export default function SignupPage() {
       <Navbar />
       <main className="container-page flex min-h-[70vh] items-center justify-center py-16">
         <div className="card w-full max-w-md p-8">
-          <h1 className="text-2xl font-bold text-slate-900">Account Banaiye</h1>
-          <p className="mt-1 text-sm text-slate-500">CBLR test series shuru karne ke liye saaain up kijiye.</p>
+          <h1 className="text-2xl font-bold text-slate-900">Create Account</h1>
+          <p className="mt-1 text-sm text-slate-500">Sign up to start the CBLR test series.</p>
 
           <form onSubmit={handleSignup} className="mt-6 space-y-4">
             <div>
-              <label className="label-field">Pura Naam</label>
+              <label className="label-field">Full Name</label>
               <input
                 type="text"
                 required
                 className="input-field"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="Aapka naam"
+                placeholder="Your name"
               />
             </div>
             <div>
@@ -99,7 +99,7 @@ export default function SignupPage() {
                 className="input-field"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="aapka@email.com"
+                placeholder="you@email.com"
               />
             </div>
             <div>
@@ -111,7 +111,7 @@ export default function SignupPage() {
                 className="input-field"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Kam se kam 6 characters"
+                placeholder="At least 6 characters"
               />
             </div>
 
@@ -120,14 +120,14 @@ export default function SignupPage() {
             )}
 
             <button type="submit" disabled={loading} className="btn-primary w-full">
-              {loading ? "Account Ban Raha Hai..." : "Account Banaiye"}
+              {loading ? "Creating Account..." : "Create Account"}
             </button>
           </form>
 
           <p className="mt-6 text-center text-sm text-slate-500">
-            Pehle se account hai?{" "}
+            Already have an account?{" "}
             <Link href="/login" className="font-semibold text-brand-600">
-              Login Kijiye
+              Login
             </Link>
           </p>
         </div>

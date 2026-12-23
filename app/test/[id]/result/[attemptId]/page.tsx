@@ -44,24 +44,24 @@ export default async function ResultPage({
           <div className="mt-6 grid grid-cols-3 gap-4 text-sm sm:max-w-md sm:mx-auto">
             <div className="rounded-lg bg-green-50 p-3">
               <div className="text-xl font-bold text-green-700">{attempt.correct_count}</div>
-              <div className="text-green-700">Sahi</div>
+              <div className="text-green-700">Correct</div>
             </div>
             <div className="rounded-lg bg-red-50 p-3">
               <div className="text-xl font-bold text-red-700">{attempt.wrong_count}</div>
-              <div className="text-red-700">Galat</div>
+              <div className="text-red-700">Wrong</div>
             </div>
             <div className="rounded-lg bg-slate-100 p-3">
               <div className="text-xl font-bold text-slate-600">{attempt.unattempted_count}</div>
-              <div className="text-slate-600">Chhoda</div>
+              <div className="text-slate-600">Skipped</div>
             </div>
           </div>
           <Link href="/dashboard" className="btn-primary mt-8 inline-flex">
-            Dashboard Par Wapas Jaayein
+            Back To Dashboard
           </Link>
         </div>
 
         <div className="mt-8">
-          <h2 className="text-lg font-semibold text-slate-900">Jawab Dekhiye</h2>
+          <h2 className="text-lg font-semibold text-slate-900">Review Answers</h2>
           <div className="mt-4 space-y-4">
             {answers?.map((a: any, idx: number) => {
               const q = a.questions;
@@ -87,8 +87,8 @@ export default async function ResultPage({
                           }`}
                         >
                           <span className="font-semibold">{opt}.</span> {text}
-                          {isCorrectOpt && <span className="ml-2 text-xs font-semibold text-green-700">✓ Sahi Jawab</span>}
-                          {isSelectedOpt && !isCorrectOpt && <span className="ml-2 text-xs font-semibold text-red-700">Aapka Jawab</span>}
+                          {isCorrectOpt && <span className="ml-2 text-xs font-semibold text-green-700">✓ Correct Answer</span>}
+                          {isSelectedOpt && !isCorrectOpt && <span className="ml-2 text-xs font-semibold text-red-700">Your Answer</span>}
                         </div>
                       );
                     })}

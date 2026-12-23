@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   };
 
   if (!fullName || !phone) {
-    return NextResponse.json({ error: "Naam aur phone number zaroori hai" }, { status: 400 });
+    return NextResponse.json({ error: "Name and phone number are required" }, { status: 400 });
   }
 
   const supabase = createClient();
@@ -39,11 +39,11 @@ export async function POST(request: Request) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           access_key: accessKey,
-          subject: "Naya Counselling Request - Aspire Academy",
+          subject: "New Counselling Request - Aspire Academy",
           from_name: "cblrexam.com Website",
           name: fullName,
           phone,
-          message: message || "(koi query nahi likhi)",
+          message: message || "(no query provided)",
         }),
       });
       const emailData = await emailRes.json();

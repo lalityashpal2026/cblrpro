@@ -13,9 +13,9 @@ export default async function AdminHomePage() {
   return (
     <div>
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-slate-900">Sabhi Tests</h1>
+        <h1 className="text-2xl font-bold text-slate-900">All Tests</h1>
         <Link href="/admin/tests/new" className="btn-primary">
-          + Naya Test Banaiye
+          + Create New Test
         </Link>
       </div>
 
@@ -38,7 +38,7 @@ export default async function AdminHomePage() {
                 <td className="px-4 py-3 font-medium text-slate-900">{test.title}</td>
                 <td className="px-4 py-3 capitalize text-slate-600">{test.category}</td>
                 <td className="px-4 py-3 text-slate-600">
-                  {test.exam_type === "fcard" ? "F-Card Only" : test.exam_type === "gcard" ? "G-Card Only" : "Dono"}
+                  {test.exam_type === "fcard" ? "F-Card Only" : test.exam_type === "gcard" ? "G-Card Only" : "Both"}
                 </td>
                 <td className="px-4 py-3 text-slate-600">{test.questions?.[0]?.count ?? 0}</td>
                 <td className="px-4 py-3 text-slate-600">{test.duration_minutes} min</td>
@@ -50,7 +50,7 @@ export default async function AdminHomePage() {
                     href={`/admin/tests/${test.id}/questions`}
                     className="font-medium text-brand-600 hover:underline"
                   >
-                    Sawaal Jodiye →
+                    Add Questions →
                   </Link>
                 </td>
               </tr>
@@ -58,7 +58,7 @@ export default async function AdminHomePage() {
             {(!tests || tests.length === 0) && (
               <tr>
                 <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
-                  Abhi koi test nahi hai. &quot;Naya Test Banaiye&quot; dabaiye.
+                  No tests yet. Click &quot;Create New Test&quot; above.
                 </td>
               </tr>
             )}

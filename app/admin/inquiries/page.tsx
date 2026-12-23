@@ -12,7 +12,7 @@ export default async function AdminInquiriesPage() {
     <div>
       <h1 className="text-2xl font-bold text-slate-900">Counselling Call Requests</h1>
       <p className="mt-1 text-sm text-slate-500">
-        &quot;Book a Free Counselling Call&quot; form se jo bhi log apna naam/number dete hain, wo sab yahan dikhega (email par bhi jaata hai).
+        Everyone who submits the &quot;Book a Free Counselling Call&quot; form shows up here (it&apos;s also emailed to you).
       </p>
 
       <div className="mt-6 overflow-hidden rounded-xl border border-slate-200 bg-white">
@@ -41,7 +41,7 @@ export default async function AdminInquiriesPage() {
             {(!inquiries || inquiries.length === 0) && (
               <tr>
                 <td colSpan={4} className="px-4 py-8 text-center text-slate-400">
-                  Abhi koi request nahi aayi hai.
+                  No requests yet.
                 </td>
               </tr>
             )}

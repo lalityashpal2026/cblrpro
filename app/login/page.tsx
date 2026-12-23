@@ -25,7 +25,7 @@ function LoginForm() {
 
     setLoading(false);
     if (error) {
-      setError("Email ya password galat hai. Dobara koshish kijiye.");
+      setError("Incorrect email or password. Please try again.");
     } else {
       const redirect = searchParams.get("redirect") || "/dashboard";
       router.push(redirect);
@@ -36,8 +36,8 @@ function LoginForm() {
   return (
     <main className="container-page flex min-h-[70vh] items-center justify-center py-16">
       <div className="card w-full max-w-md p-8">
-        <h1 className="text-2xl font-bold text-slate-900">Login Kijiye</h1>
-        <p className="mt-1 text-sm text-slate-500">Apne account mein wapas aaiye.</p>
+        <h1 className="text-2xl font-bold text-slate-900">Login</h1>
+        <p className="mt-1 text-sm text-slate-500">Welcome back to your account.</p>
 
         <form onSubmit={handleLogin} className="mt-6 space-y-4">
           <div>
@@ -48,7 +48,7 @@ function LoginForm() {
               className="input-field"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="aapka@email.com"
+              placeholder="you@email.com"
             />
           </div>
           <div>
@@ -59,7 +59,7 @@ function LoginForm() {
               className="input-field"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Aapka password"
+              placeholder="Your password"
             />
           </div>
 
@@ -68,14 +68,14 @@ function LoginForm() {
           )}
 
           <button type="submit" disabled={loading} className="btn-primary w-full">
-            {loading ? "Login Ho Raha Hai..." : "Login Kijiye"}
+            {loading ? "Logging In..." : "Login"}
           </button>
         </form>
 
         <p className="mt-6 text-center text-sm text-slate-500">
-          Account nahi hai?{" "}
+          Don&apos;t have an account?{" "}
           <Link href="/signup" className="font-semibold text-brand-600">
-            Account Banaiye
+            Create Account
           </Link>
         </p>
       </div>

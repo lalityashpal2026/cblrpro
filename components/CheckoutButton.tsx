@@ -42,7 +42,7 @@ export default function CheckoutButton({
       const data = await res.json();
 
       if (!res.ok) {
-        setError(data.error || "Kuch gadbad ho gayi. Dobara koshish kijiye.");
+        setError(data.error || "Something went wrong. Please try again.");
         setLoading(false);
         return;
       }
@@ -71,7 +71,7 @@ export default function CheckoutButton({
             router.push("/dashboard?payment=success");
             router.refresh();
           } else {
-            setError("Payment ho gaya, par verify nahi ho paya. Support se sampark karein.");
+            setError("Payment was received but could not be verified. Please contact support.");
           }
         },
         modal: {
@@ -85,7 +85,7 @@ export default function CheckoutButton({
       rzp.open();
       setLoading(false);
     } catch (e) {
-      setError("Network error. Dobara koshish kijiye.");
+      setError("Network error. Please try again.");
       setLoading(false);
     }
   }
@@ -98,7 +98,7 @@ export default function CheckoutButton({
         disabled={loading}
         className={className || "btn-primary w-full py-3.5 text-base"}
       >
-        {loading ? "Ruko, Load Ho Raha Hai..." : (label || `Subscribe — ₹${plan.price.toLocaleString("en-IN")}`)}
+        {loading ? "Loading..." : (label || `Subscribe — ₹${plan.price.toLocaleString("en-IN")}`)}
       </button>
       {error && <p className="mt-2 text-sm text-red-600">{error}</p>}
     </>

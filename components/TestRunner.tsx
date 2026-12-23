@@ -18,6 +18,18 @@ type Test = {
   duration_minutes: number;
 };
 
+// Everything is saved under one key per test, so a lost connection or a
+// refreshed/closed tab never costs the student their answers or extra time.
+function storageKey(testId: string) {
+  return `cblr_test_progress_${testId}`;
+}
+
+type SavedProgress = {
+  answers: Record<string, "A" | "B" | "C" | "D">;
+  currentIndex: number;
+  endsAt: number; // epoch ms - fixed at test start, so refreshing never grants extra time
+};
+
 export default function TestRunner({
   test,
   questions,
@@ -26,41 +38,116 @@ export default function TestRunner({
   questions: Question[];
 }) {
   const router = useRouter();
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>({});
-  const [secondsLeft, setSecondsLeft] = useState(test.duration_minutes * 60);
+  const key = storageKey(test.id);
+
+  // Load any saved progress for this test (survives refresh / lost internet / closed tab)
+  const initial = (() => {
+    if (typeof window === "undefined") return null;
+    try {
+      const raw = window.localStorage.getItem(key);
+      return raw ? (JSON.parse(raw) as SavedProgress) : null;
+    } catch {
+      return null;
+    }
+  })();
+
+  const [currentIndex, setCurrentIndex] = useState(initial?.currentIndex || 0);
+  const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>(
+    initial?.answers || {}
+  );
+  const endsAtRef = useRef<number>(initial?.endsAt || Date.now() + test.duration_minutes * 60 * 1000);
+  const [secondsLeft, setSecondsLeft] = useState(() =>
+    Math.max(0, Math.round((endsAtRef.current - Date.now()) / 1000))
+  );
   const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const [restored] = useState(!!initial);
   const submittedRef = useRef(false);
+  // Becomes true the moment a submit is first attempted (button or timer) and stays
+  // true until it actually succeeds - drives automatic retry when offline.
+  const [pendingSubmit, setPendingSubmit] = useState(false);
+  const pendingSubmitRef = useRef(false);
+
+  // Autosave on every change - purely local, so it keeps working with no internet at all
+  useEffect(() => {
+    try {
+      const progress: SavedProgress = { answers, currentIndex, endsAt: endsAtRef.current };
+      window.localStorage.setItem(key, JSON.stringify(progress));
+    } catch {
+      // localStorage can be unavailable (private mode, full quota) - safe to ignore
+    }
+  }, [answers, currentIndex, key]);
+
+  // Warn before an accidental tab close / refresh while a test is still in progress
+  useEffect(() => {
+    function beforeUnload(e: BeforeUnloadEvent) {
+      if (submittedRef.current) return;
+      e.preventDefault();
+      e.returnValue = "";
+    }
+    window.addEventListener("beforeunload", beforeUnload);
+    return () => window.removeEventListener("beforeunload", beforeUnload);
+  }, []);
 
   const handleSubmit = useCallback(async () => {
     if (submittedRef.current) return;
-    submittedRef.current = true;
+    pendingSubmitRef.current = true;
+    setPendingSubmit(true);
     setSubmitting(true);
+    setSubmitError(false);
 
-    const res = await fetch(`/api/tests/${test.id}/submit`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ answers }),
-    });
-    const data = await res.json();
+    try {
+      const res = await fetch(`/api/tests/${test.id}/submit`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ answers }),
+      });
+      const data = await res.json();
 
-    if (res.ok) {
-      router.push(`/test/${test.id}/result/${data.attemptId}`);
-    } else {
+      if (res.ok) {
+        submittedRef.current = true;
+        pendingSubmitRef.current = false;
+        setPendingSubmit(false);
+        try {
+          window.localStorage.removeItem(key);
+        } catch {}
+        router.push(`/test/${test.id}/result/${data.attemptId}`);
+      } else {
+        // A real server error (not a connectivity problem) - don't keep retrying blindly
+        setSubmitting(false);
+        setSubmitError(true);
+      }
+    } catch {
+      // Network/offline error - answers are already saved in localStorage, nothing is lost.
+      // Stay in "pending" mode so we auto-retry as soon as the connection is back.
       setSubmitting(false);
-      submittedRef.current = false;
-      alert("There was a problem submitting. Please try again.");
+      setSubmitError(true);
     }
-  }, [answers, router, test.id]);
+  }, [answers, router, test.id, key]);
 
-  // Timer
+  // Auto-retry submission the moment the browser regains internet, and also
+  // on a short timer as a backup (some devices don't fire the 'online' event reliably).
+  useEffect(() => {
+    function tryResubmit() {
+      if (pendingSubmitRef.current && !submittedRef.current) handleSubmit();
+    }
+    window.addEventListener("online", tryResubmit);
+    const retryTimer = setInterval(tryResubmit, 8000);
+    return () => {
+      window.removeEventListener("online", tryResubmit);
+      clearInterval(retryTimer);
+    };
+  }, [handleSubmit]);
+
+  // Timer - derived from a fixed end time, so losing/regaining internet or refreshing the page
+  // never changes how much time is left
   useEffect(() => {
     if (secondsLeft <= 0) {
       handleSubmit();
       return;
     }
     const timer = setInterval(() => {
-      setSecondsLeft((s) => s - 1);
+      setSecondsLeft(Math.max(0, Math.round((endsAtRef.current - Date.now()) / 1000)));
     }, 1000);
     return () => clearInterval(timer);
   }, [secondsLeft, handleSubmit]);
@@ -98,6 +185,20 @@ export default function TestRunner({
           </div>
         </div>
       </div>
+
+      {restored && !pendingSubmit && (
+        <div className="bg-blue-50 py-2 text-center text-xs font-medium text-blue-700">
+          Your previous answers on this test were restored.
+        </div>
+      )}
+
+      {pendingSubmit && (
+        <div className="bg-amber-50 py-2 text-center text-xs font-medium text-amber-700">
+          {submitError
+            ? "No internet connection — your answers are safely saved on this device. Submitting automatically as soon as the connection is back. Please don't close this tab."
+            : "Submitting..."}
+        </div>
+      )}
 
       <div className="container-page grid gap-6 py-6 lg:grid-cols-[1fr_280px]">
         {/* Question area */}
@@ -150,10 +251,10 @@ export default function TestRunner({
                 onClick={() => {
                   if (confirm("Are you sure you want to submit the test?")) handleSubmit();
                 }}
-                disabled={submitting}
+                disabled={submitting || pendingSubmit}
                 className="btn-primary bg-green-600 hover:bg-green-700"
               >
-                {submitting ? "Submitting..." : "Submit Test"}
+                {pendingSubmit ? (submitError ? "Waiting for internet..." : "Submitting...") : "Submit Test"}
               </button>
             ) : (
               <button
@@ -205,10 +306,10 @@ export default function TestRunner({
             onClick={() => {
               if (confirm("Are you sure you want to submit the test?")) handleSubmit();
             }}
-            disabled={submitting}
+            disabled={submitting || pendingSubmit}
             className="btn-primary mt-6 w-full bg-green-600 hover:bg-green-700"
           >
-            {submitting ? "Submitting..." : "Submit Test"}
+            {pendingSubmit ? (submitError ? "Waiting for internet..." : "Submitting...") : "Submit Test"}
           </button>
         </div>
       </div>

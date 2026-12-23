@@ -7,13 +7,28 @@ import type { User } from "@supabase/supabase-js";
 
 export default function Navbar() {
   const [user, setUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const supabase = createClient();
 
   useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => setUser(data.user));
+    async function loadUser(u: User | null) {
+      setUser(u);
+      if (!u) {
+        setIsAdmin(false);
+        return;
+      }
+      const { data: profile } = await supabase
+        .from("profiles")
+        .select("is_admin")
+        .eq("id", u.id)
+        .single();
+      setIsAdmin(!!profile?.is_admin);
+    }
+
+    supabase.auth.getUser().then(({ data }) => loadUser(data.user));
     const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
+      loadUser(session?.user ?? null);
     });
     return () => listener.subscription.unsubscribe();
   }, [supabase]);
@@ -47,8 +62,8 @@ export default function Navbar() {
 
         <div className="hidden items-center gap-3 md:flex">
           {user ? (
-            <Link href="/dashboard" className="btn-primary">
-              Dashboard
+            <Link href={isAdmin ? "/admin" : "/dashboard"} className="btn-primary">
+              {isAdmin ? "Admin Dashboard" : "Dashboard"}
             </Link>
           ) : (
             <>
@@ -86,7 +101,9 @@ export default function Navbar() {
             <Link href="/contact" className="py-1 text-sm font-medium text-slate-700">Contact</Link>
             <div className="mt-2 flex gap-3">
               {user ? (
-                <Link href="/dashboard" className="btn-primary w-full">Dashboard</Link>
+                <Link href={isAdmin ? "/admin" : "/dashboard"} className="btn-primary w-full">
+                  {isAdmin ? "Admin Dashboard" : "Dashboard"}
+                </Link>
               ) : (
                 <>
                   <Link href="/login" className="btn-secondary w-full">Login</Link>

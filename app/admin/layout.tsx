@@ -36,7 +36,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
             <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white font-bold">
               A
             </div>
-            <span className="text-lg font-bold text-slate-900">Admin Panel</span>
+            <span className="text-lg font-bold text-slate-900">Admin Dashboard</span>
           </Link>
           <nav className="hidden items-center gap-6 md:flex">
             <Link href="/admin" className="text-sm font-medium text-slate-600 hover:text-brand-600">Tests</Link>

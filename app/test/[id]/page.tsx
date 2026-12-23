@@ -32,7 +32,8 @@ export default async function TestPage({ params }: { params: { id: string } }) {
     (activeSubs || []).map((s) => PLANS[s.plan_type as keyof typeof PLANS]?.examType).filter(Boolean)
   );
 
-  const hasAccess = test.exam_type === "both" || allowedExamTypes.has(test.exam_type);
+  const hasAccess =
+    test.is_free || test.exam_type === "both" || allowedExamTypes.has(test.exam_type);
 
   if (!hasAccess) {
     redirect("/#pricing");

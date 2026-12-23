@@ -32,18 +32,21 @@ export default async function DashboardPage() {
   );
   const latestExpiry = activeSubs?.[0]?.expires_at;
 
-  const { data: allTests } = hasAccess
-    ? await supabase
-        .from("tests")
-        .select("*")
-        .eq("is_published", true)
-        .order("display_order", { ascending: true })
-    : { data: [] };
+  // Always fetch published tests - free tests must show up even for students
+  // with no active plan at all.
+  const { data: allTests } = await supabase
+    .from("tests")
+    .select("*")
+    .eq("is_published", true)
+    .order("display_order", { ascending: true });
 
-  // only show tests that match a plan the student has bought ('both' is always visible)
-  const tests = (allTests || []).filter(
-    (t) => t.exam_type === "both" || allowedExamTypes.has(t.exam_type)
-  );
+  // Free tests are visible to every signed-up student. Paid tests only show
+  // once the student has an active plan that matches ('both' = either paid plan).
+  const tests = (allTests || []).filter((t) => {
+    if (t.is_free) return true;
+    if (!hasAccess) return false;
+    return t.exam_type === "both" || allowedExamTypes.has(t.exam_type);
+  });
 
   const { data: attempts } = await supabase
     .from("test_attempts")
@@ -94,23 +97,26 @@ export default async function DashboardPage() {
         <div className="mt-8">
           <h2 className="text-lg font-semibold text-slate-900">Your Tests</h2>
 
-          {!hasAccess ? (
-            <p className="mt-3 text-sm text-slate-500">
-              Once you activate a plan, all tests will show up here.
-            </p>
-          ) : tests.length > 0 ? (
+          {tests.length > 0 ? (
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {tests.map((test) => {
                 const bestAttempt = bestAttemptByTest.get(test.id);
                 return (
                   <div key={test.id} className="card p-5">
-                    <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
-                      {test.category === "combined"
-                        ? "Combined Mock"
-                        : test.category === "previous_year"
-                        ? "Previous Year"
-                        : "Sectional"}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
+                        {test.category === "combined"
+                          ? "Combined Mock"
+                          : test.category === "previous_year"
+                          ? "Previous Year"
+                          : "Sectional"}
+                      </span>
+                      {test.is_free && (
+                        <span className="inline-flex rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">
+                          Free
+                        </span>
+                      )}
+                    </div>
                     <h3 className="mt-3 font-semibold text-slate-900">{test.title}</h3>
                     <p className="mt-1 text-sm text-slate-500">
                       {test.total_questions} questions • {test.duration_minutes} minutes
@@ -130,6 +136,10 @@ export default async function DashboardPage() {
                 );
               })}
             </div>
+          ) : !hasAccess ? (
+            <p className="mt-3 text-sm text-slate-500">
+              Once you activate a plan, all tests will show up here.
+            </p>
           ) : (
             <p className="mt-3 text-sm text-slate-500">
               No tests have been uploaded yet. New tests are coming soon.

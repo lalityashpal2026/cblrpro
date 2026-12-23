@@ -9,6 +9,7 @@ export default function NewTestPage() {
   const [category, setCategory] = useState("sectional");
   const [examType, setExamType] = useState("both");
   const [duration, setDuration] = useState(150);
+  const [isFree, setIsFree] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -20,7 +21,13 @@ export default function NewTestPage() {
     const res = await fetch("/api/admin/tests", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, category, exam_type: examType, duration_minutes: duration }),
+      body: JSON.stringify({
+        title,
+        category,
+        exam_type: examType,
+        duration_minutes: duration,
+        is_free: isFree,
+      }),
     });
     const data = await res.json();
 
@@ -88,6 +95,23 @@ export default function NewTestPage() {
           />
           <p className="mt-1 text-xs text-slate-400">150 minutes (2.5 hours) is right for a combined test.</p>
         </div>
+
+        <label className="flex items-start gap-2 rounded-lg border border-slate-200 p-3 text-sm text-slate-700">
+          <input
+            type="checkbox"
+            className="mt-0.5"
+            checked={isFree}
+            onChange={(e) => setIsFree(e.target.checked)}
+          />
+          <span>
+            <span className="font-medium">Free for everyone</span>
+            <br />
+            <span className="text-xs text-slate-400">
+              Any student who signs up and logs in can take this test, even without buying a plan.
+              Use this for a free mock test to attract sign-ups.
+            </span>
+          </span>
+        </label>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 

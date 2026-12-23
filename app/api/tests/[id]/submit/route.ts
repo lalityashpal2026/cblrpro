@@ -14,7 +14,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
 
   const { data: test } = await supabase
     .from("tests")
-    .select("id, exam_type")
+    .select("id, exam_type, is_free")
     .eq("id", params.id)
     .single();
 
@@ -33,7 +33,8 @@ export async function POST(request: Request, { params }: { params: { id: string 
   const allowedExamTypes = new Set(
     (activeSubs || []).map((s) => PLANS[s.plan_type as keyof typeof PLANS]?.examType).filter(Boolean)
   );
-  const hasAccess = test.exam_type === "both" || allowedExamTypes.has(test.exam_type);
+  const hasAccess =
+    test.is_free || test.exam_type === "both" || allowedExamTypes.has(test.exam_type);
 
   if (!hasAccess) {
     return NextResponse.json({ error: "No active subscription for this test" }, { status: 403 });

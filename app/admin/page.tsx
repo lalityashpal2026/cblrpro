@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import PublishToggle from "@/components/admin/PublishToggle";
+import FreeToggle from "@/components/admin/FreeToggle";
 
 export default async function AdminHomePage() {
   const supabase = createClient();
@@ -26,6 +27,7 @@ export default async function AdminHomePage() {
               <th className="px-4 py-3">Title</th>
               <th className="px-4 py-3">Category</th>
               <th className="px-4 py-3">Plan</th>
+              <th className="px-4 py-3">Free?</th>
               <th className="px-4 py-3">Questions</th>
               <th className="px-4 py-3">Duration</th>
               <th className="px-4 py-3">Status</th>
@@ -39,6 +41,9 @@ export default async function AdminHomePage() {
                 <td className="px-4 py-3 capitalize text-slate-600">{test.category}</td>
                 <td className="px-4 py-3 text-slate-600">
                   {test.exam_type === "fcard" ? "F-Card Only" : test.exam_type === "gcard" ? "G-Card Only" : "Both"}
+                </td>
+                <td className="px-4 py-3">
+                  <FreeToggle testId={test.id} isFree={!!test.is_free} />
                 </td>
                 <td className="px-4 py-3 text-slate-600">{test.questions?.[0]?.count ?? 0}</td>
                 <td className="px-4 py-3 text-slate-600">{test.duration_minutes} min</td>
@@ -57,7 +62,7 @@ export default async function AdminHomePage() {
             ))}
             {(!tests || tests.length === 0) && (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-slate-400">
+                <td colSpan={8} className="px-4 py-8 text-center text-slate-400">
                   No tests yet. Click &quot;Create New Test&quot; above.
                 </td>
               </tr>

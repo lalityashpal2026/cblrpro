@@ -51,7 +51,21 @@ export async function POST(request: Request) {
           message: message || "(no query provided)",
         }),
       });
-      const emailData = await emailRes.json();
+      const rawText = await emailRes.text();
+      let emailData: any = null;
+      try {
+        emailData = JSON.parse(rawText);
+      } catch {
+        // Web3Forms didn't return JSON (e.g. an HTML error/block page) — show
+        // the status and a snippet of the raw body so the real cause is visible.
+        emailed = false;
+        emailDebug = {
+          nonJsonResponse: true,
+          status: emailRes.status,
+          bodySnippet: rawText.slice(0, 200),
+        };
+        return NextResponse.json({ success: true, emailed, emailDebug });
+      }
       emailed = !!emailData.success;
       emailDebug = emailData;
     } catch (e: any) {

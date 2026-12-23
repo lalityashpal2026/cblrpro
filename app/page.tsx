@@ -177,36 +177,67 @@ export default function HomePage() {
       return;
     }
     setContactLoading(true);
+    const fullPhone = contactCountryCode + contactPhoneInput;
+
+    // 1. Save to our own database first (this is the source of truth; always
+    //    shows up in Admin -> Inquiries even if the email below fails).
+    let dbOk = false;
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           fullName: contactName,
-          phone: contactCountryCode + contactPhoneInput,
+          phone: fullPhone,
           message: contactMsg,
         }),
       });
-      if (res.ok) {
-        const data = await res.json().catch(() => ({}));
-        if (data.emailed) {
-          showToast("Request received! Our mentor will contact you shortly.");
-        } else {
-          // TEMPORARY: show the raw email-debug info so the exact Web3Forms
-          // error reason is visible on screen — remove once email is confirmed working.
-          showToast(
-            "Saved, but email did not send. Debug: " + JSON.stringify(data.emailDebug)
-          );
-        }
-        setContactName("");
-        setContactPhoneInput("");
-        setContactMsg("");
-      } else {
-        showToast("Something went wrong. Please try again.");
-      }
+      dbOk = res.ok;
     } catch {
-      showToast("Network error. Please try again.");
+      dbOk = false;
     }
+
+    if (!dbOk) {
+      showToast("Something went wrong. Please try again.");
+      setContactLoading(false);
+      return;
+    }
+
+    // 2. Email notification — sent directly from the browser to Web3Forms.
+    //    (Web3Forms blocks server-to-server requests from hosts like Vercel as a
+    //    bot, but accepts normal browser requests, so this runs here instead of
+    //    on our own server.) Web3Forms access keys are meant to be public.
+    const web3formsKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY;
+    let emailed = false;
+    if (web3formsKey) {
+      try {
+        const emailRes = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            access_key: web3formsKey,
+            subject: "New Counselling Request - Aspire Academy",
+            from_name: "cblrexam.com Website",
+            name: contactName,
+            phone: fullPhone,
+            message: contactMsg || "(no query provided)",
+          }),
+        });
+        const emailData = await emailRes.json().catch(() => ({}));
+        emailed = !!emailData.success;
+      } catch {
+        emailed = false;
+      }
+    }
+
+    showToast(
+      emailed
+        ? "Request received! Our mentor will contact you shortly."
+        : "Request received! (Saved — email notification may be delayed.)"
+    );
+    setContactName("");
+    setContactPhoneInput("");
+    setContactMsg("");
     setContactLoading(false);
   }
 

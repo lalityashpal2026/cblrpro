@@ -199,8 +199,31 @@ insert into public.site_settings (key, value) values
   ('fcard_price', '4999'),
   ('fcard_duration_months', '6'),
   ('gcard_price', '2499'),
-  ('gcard_duration_months', '3')
+  ('gcard_duration_months', '3'),
+  ('social_instagram', ''),
+  ('social_telegram', ''),
+  ('social_youtube', ''),
+  ('office_address', '')
 on conflict (key) do nothing;
+
+-- 8. INQUIRIES (counselling / "book a call" form submissions)
+create table if not exists public.inquiries (
+  id uuid default gen_random_uuid() primary key,
+  full_name text not null,
+  phone text not null,
+  message text,
+  created_at timestamptz default now()
+);
+
+alter table public.inquiries enable row level security;
+
+create policy "Anyone can submit an inquiry"
+  on public.inquiries for insert
+  with check (true);
+
+create policy "Admins can view inquiries"
+  on public.inquiries for select
+  using (exists (select 1 from public.profiles p where p.id = auth.uid() and p.is_admin = true));
 
 -- =====================================================
 -- After running this, make yourself admin by running (replace with your email):

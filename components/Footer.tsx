@@ -1,6 +1,30 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 
 export default function Footer() {
+  const [settings, setSettings] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const supabase = createClient();
+    supabase
+      .from("site_settings")
+      .select("key, value")
+      .then(({ data }) => {
+        const obj: Record<string, string> = {};
+        (data || []).forEach((row) => (obj[row.key] = row.value));
+        setSettings(obj);
+      });
+  }, []);
+
+  const contactEmail = settings.contact_email || "info@cblrexam.com";
+  const contactPhone = settings.contact_phone || "";
+  const igLink = settings.social_instagram || "";
+  const tgLink = settings.social_telegram || "";
+  const ytLink = settings.social_youtube || "";
+
   return (
     <footer className="border-t border-slate-200 bg-white">
       <div className="container-page py-10">
@@ -15,6 +39,25 @@ export default function Footer() {
             <p className="mt-3 text-sm text-slate-500">
               CBLR exam ki sabse bharosemand test series — sectional tests, combined mocks aur previous year questions ek hi jagah.
             </p>
+            {(igLink || tgLink || ytLink) && (
+              <div className="mt-4 flex gap-4 text-sm font-medium">
+                {igLink && (
+                  <a href={igLink} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-brand-600">
+                    Instagram
+                  </a>
+                )}
+                {tgLink && (
+                  <a href={tgLink} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-brand-600">
+                    Telegram
+                  </a>
+                )}
+                {ytLink && (
+                  <a href={ytLink} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-brand-600">
+                    YouTube
+                  </a>
+                )}
+              </div>
+            )}
           </div>
 
           <div>
@@ -30,7 +73,14 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold text-slate-900">Contact</h4>
             <ul className="mt-3 space-y-2 text-sm text-slate-500">
-              <li>info@cblrexam.com</li>
+              {contactPhone && (
+                <li>
+                  <a href={`tel:${contactPhone}`} className="hover:text-brand-600">{contactPhone}</a>
+                </li>
+              )}
+              <li>
+                <a href={`mailto:${contactEmail}`} className="hover:text-brand-600">{contactEmail}</a>
+              </li>
               <li>cblrexam.com</li>
             </ul>
           </div>

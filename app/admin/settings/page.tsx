@@ -42,8 +42,12 @@ export default function AdminSettingsPage() {
     { key: "fcard_duration_months", label: "F-Card Pro Batch Validity (mahino mein)" },
     { key: "gcard_price", label: "G-Card Fast-Track Ki Price (₹)" },
     { key: "gcard_duration_months", label: "G-Card Fast-Track Validity (mahino mein)" },
-    { key: "contact_email", label: "Contact Email" },
-    { key: "contact_phone", label: "Contact Phone" },
+    { key: "contact_email", label: "Contact Email (yahan forms ka data aayega)" },
+    { key: "contact_phone", label: "Contact Phone (website par dikhega)" },
+    { key: "office_address", label: "Offline Centre Address (Google Map yahan se banega)" },
+    { key: "social_instagram", label: "Instagram Link" },
+    { key: "social_telegram", label: "Telegram Link" },
+    { key: "social_youtube", label: "YouTube Link" },
   ];
 
   return (

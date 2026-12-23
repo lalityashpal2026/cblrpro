@@ -38,6 +38,25 @@ export default function HomePage() {
   const [activeSub, setActiveSub] = useState<any>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [authMode, setAuthMode] = useState<null | "login" | "signup">(null);
+  const [settings, setSettings] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    supabase
+      .from("site_settings")
+      .select("key, value")
+      .then(({ data }) => {
+        const obj: Record<string, string> = {};
+        (data || []).forEach((row) => (obj[row.key] = row.value));
+        setSettings(obj);
+      });
+  }, [supabase]);
+
+  const contactEmail = settings.contact_email || "info@cblrexam.com";
+  const contactPhone = settings.contact_phone || "";
+  const officeAddress = settings.office_address || "";
+  const igLink = settings.social_instagram || "";
+  const tgLink = settings.social_telegram || "";
+  const ytLink = settings.social_youtube || "";
   const [toast, setToast] = useState("");
 
   useEffect(() => {
@@ -145,10 +164,36 @@ export default function HomePage() {
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // ---------- Contact form ----------
-  function handleContactSubmit(e: React.FormEvent<HTMLFormElement>) {
+  const [contactName, setContactName] = useState("");
+  const [contactPhoneInput, setContactPhoneInput] = useState("");
+  const [contactMsg, setContactMsg] = useState("");
+  const [contactLoading, setContactLoading] = useState(false);
+
+  async function handleContactSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    showToast("Request received! Our mentor will contact you shortly.");
-    e.currentTarget.reset();
+    setContactLoading(true);
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          fullName: contactName,
+          phone: contactPhoneInput,
+          message: contactMsg,
+        }),
+      });
+      if (res.ok) {
+        showToast("Request received! Our mentor will contact you shortly.");
+        setContactName("");
+        setContactPhoneInput("");
+        setContactMsg("");
+      } else {
+        showToast("Kuch gadbad ho gayi. Dobara koshish kijiye.");
+      }
+    } catch {
+      showToast("Network error. Dobara koshish kijiye.");
+    }
+    setContactLoading(false);
   }
 
   function requireAuthThen(action: () => void) {
@@ -539,23 +584,92 @@ export default function HomePage() {
             <h2>Book a Free Counselling Call</h2>
             <p>Have questions about eligibility, batch timings, or F-Card vs G-Card? Drop your details.</p>
           </div>
-          <form className="lp-contact-form" onSubmit={handleContactSubmit}>
-            <div className="lp-form-row">
-              <div className="lp-form-group">
-                <label>Full Name</label>
-                <input type="text" required placeholder="e.g., Rahul Sharma" />
+
+          <div className="lp-contact-grid">
+            <form className="lp-contact-form" onSubmit={handleContactSubmit}>
+              <div className="lp-form-row">
+                <div className="lp-form-group">
+                  <label>Full Name</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g., Rahul Sharma"
+                    value={contactName}
+                    onChange={(e) => setContactName(e.target.value)}
+                  />
+                </div>
+                <div className="lp-form-group">
+                  <label>WhatsApp / Phone Number</label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="+91 98XXXXXXXX"
+                    value={contactPhoneInput}
+                    onChange={(e) => setContactPhoneInput(e.target.value)}
+                  />
+                </div>
               </div>
               <div className="lp-form-group">
-                <label>WhatsApp / Phone Number</label>
-                <input type="tel" required placeholder="+91 98XXXXXXXX" />
+                <label>Your Query</label>
+                <textarea
+                  rows={3}
+                  placeholder="Ask about March 2027 batch, eligibility, etc."
+                  value={contactMsg}
+                  onChange={(e) => setContactMsg(e.target.value)}
+                ></textarea>
               </div>
+              <button type="submit" disabled={contactLoading} className="lp-btn lp-btn-primary">
+                {contactLoading ? "Bhej Rahe Hain..." : "Request Callback"}
+              </button>
+            </form>
+
+            <div className="lp-contact-info">
+              <h3>Get In Touch</h3>
+              {contactPhone && (
+                <a href={`tel:${contactPhone}`} className="lp-contact-row">
+                  📞 {contactPhone}
+                </a>
+              )}
+              <a href={`mailto:${contactEmail}`} className="lp-contact-row">
+                ✉️ {contactEmail}
+              </a>
+              {officeAddress && <p className="lp-contact-row">📍 {officeAddress}</p>}
+
+              {(igLink || tgLink || ytLink) && (
+                <div className="lp-social-links">
+                  {igLink && (
+                    <a href={igLink} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                      Instagram
+                    </a>
+                  )}
+                  {tgLink && (
+                    <a href={tgLink} target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+                      Telegram
+                    </a>
+                  )}
+                  {ytLink && (
+                    <a href={ytLink} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                      YouTube
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
-            <div className="lp-form-group">
-              <label>Your Query</label>
-              <textarea rows={3} placeholder="Ask about March 2027 batch, eligibility, etc."></textarea>
+          </div>
+
+          {officeAddress && (
+            <div className="lp-map-wrap">
+              <iframe
+                title="Office Location"
+                width="100%"
+                height="320"
+                style={{ border: 0, borderRadius: "var(--radius)" }}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                src={`https://www.google.com/maps?q=${encodeURIComponent(officeAddress)}&output=embed`}
+              />
             </div>
-            <button type="submit" className="lp-btn lp-btn-primary">Request Callback</button>
-          </form>
+          )}
         </div>
       </section>
 

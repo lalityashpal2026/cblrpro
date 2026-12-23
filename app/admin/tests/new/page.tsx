@@ -7,6 +7,7 @@ export default function NewTestPage() {
   const router = useRouter();
   const [title, setTitle] = useState("");
   const [category, setCategory] = useState("sectional");
+  const [examType, setExamType] = useState("both");
   const [duration, setDuration] = useState(150);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -19,7 +20,7 @@ export default function NewTestPage() {
     const res = await fetch("/api/admin/tests", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title, category, duration_minutes: duration }),
+      body: JSON.stringify({ title, category, exam_type: examType, duration_minutes: duration }),
     });
     const data = await res.json();
 
@@ -59,6 +60,19 @@ export default function NewTestPage() {
             <option value="sectional">Sectional Test</option>
             <option value="combined">Combined Mock (Full Length)</option>
             <option value="previous_year">Previous Year Paper</option>
+          </select>
+        </div>
+
+        <div>
+          <label className="label-field">Ye Test Kis Plan Walon Ko Dikhega</label>
+          <select
+            className="input-field"
+            value={examType}
+            onChange={(e) => setExamType(e.target.value)}
+          >
+            <option value="both">Dono (F-Card aur G-Card)</option>
+            <option value="fcard">Sirf F-Card Pro Batch Walon Ko</option>
+            <option value="gcard">Sirf G-Card Fast-Track Walon Ko</option>
           </select>
         </div>
 

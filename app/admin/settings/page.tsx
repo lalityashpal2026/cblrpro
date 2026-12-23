@@ -38,8 +38,10 @@ export default function AdminSettingsPage() {
   const fields = [
     { key: "site_name", label: "Website/Academy Ka Naam" },
     { key: "exam_name", label: "Exam Ka Naam" },
-    { key: "price", label: "Test Series Ki Price (₹)" },
-    { key: "validity_days", label: "Validity (dino mein)" },
+    { key: "fcard_price", label: "F-Card Pro Batch Ki Price (₹)" },
+    { key: "fcard_duration_months", label: "F-Card Pro Batch Validity (mahino mein)" },
+    { key: "gcard_price", label: "G-Card Fast-Track Ki Price (₹)" },
+    { key: "gcard_duration_months", label: "G-Card Fast-Track Validity (mahino mein)" },
     { key: "contact_email", label: "Contact Email" },
     { key: "contact_phone", label: "Contact Phone" },
   ];
@@ -72,7 +74,7 @@ export default function AdminSettingsPage() {
       </div>
 
       <p className="mt-4 text-xs text-slate-400">
-        Note: Price/validity change karne se purane customers ka plan nahi badlega, sirf naye payment se yeh value use hogi. Code mein bhi yeh env variables (NEXT_PUBLIC_TEST_SERIES_PRICE, NEXT_PUBLIC_VALIDITY_DAYS) set hain — asli payment amount wahi se tay hota hai, isliye price badalne ke baad Vercel ke environment variables bhi update kariye.
+        Note: Price/validity change karne se purane customers ka plan nahi badlega, sirf naye payment se yeh value use hogi.
       </p>
     </div>
   );

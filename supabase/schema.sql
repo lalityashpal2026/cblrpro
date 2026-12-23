@@ -48,8 +48,9 @@ create trigger on_auth_user_created
 create table if not exists public.subscriptions (
   id uuid default gen_random_uuid() primary key,
   user_id uuid references public.profiles(id) on delete cascade not null,
-  plan_name text default 'CBLR Test Series - 1 Year',
-  amount_paid numeric default 1000,
+  plan_name text default 'CBLR Test Series',
+  plan_type text default 'fcard_pro', -- fcard_pro | gcard_fasttrack
+  amount_paid numeric default 4999,
   razorpay_order_id text,
   razorpay_payment_id text,
   status text default 'pending', -- pending | active | expired
@@ -83,6 +84,7 @@ create table if not exists public.tests (
   id uuid default gen_random_uuid() primary key,
   title text not null,
   category text default 'sectional', -- sectional | combined | previous_year
+  exam_type text default 'both', -- fcard | gcard | both
   duration_minutes int not null default 150,
   total_questions int default 0,
   is_published boolean default false,
@@ -192,10 +194,12 @@ create policy "Admins can manage settings"
 insert into public.site_settings (key, value) values
   ('site_name', 'Aspire Academy'),
   ('exam_name', 'CBLR Exam'),
-  ('price', '1000'),
-  ('validity_days', '365'),
   ('contact_email', 'info@cblrexam.com'),
-  ('contact_phone', '')
+  ('contact_phone', ''),
+  ('fcard_price', '4999'),
+  ('fcard_duration_months', '6'),
+  ('gcard_price', '2499'),
+  ('gcard_duration_months', '3')
 on conflict (key) do nothing;
 
 -- =====================================================

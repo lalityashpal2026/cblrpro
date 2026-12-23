@@ -1,9 +1,10 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { createClient } from "@/lib/supabase/server";
+import { getPlan } from "@/lib/plans";
 
 // Verifies the payment signature Razorpay sends back after checkout,
-// then marks the subscription active and sets the 1-year expiry.
+// then marks the subscription active and sets the plan's expiry (6 or 3 months).
 export async function POST(request: Request) {
   const supabase = createClient();
   const {
@@ -26,10 +27,27 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Payment verification failed" }, { status: 400 });
   }
 
-  const validityDays = Number(process.env.NEXT_PUBLIC_VALIDITY_DAYS || "365");
+  // find the pending row we created in create-order to know which plan this was
+  const { data: pendingRow } = await supabase
+    .from("subscriptions")
+    .select("plan_type")
+    .eq("razorpay_order_id", razorpay_order_id)
+    .eq("user_id", user.id)
+    .maybeSingle();
+
+  const plan = getPlan(pendingRow?.plan_type || "fcard_pro") || getPlan("fcard_pro")!;
+
+  const { data: durationSetting } = await supabase
+    .from("site_settings")
+    .select("value")
+    .eq("key", `${plan.examType}_duration_months`)
+    .maybeSingle();
+
+  const durationMonths = Number(durationSetting?.value || plan.durationMonths);
+
   const startsAt = new Date();
   const expiresAt = new Date();
-  expiresAt.setDate(expiresAt.getDate() + validityDays);
+  expiresAt.setMonth(expiresAt.getMonth() + durationMonths);
 
   const { error } = await supabase
     .from("subscriptions")

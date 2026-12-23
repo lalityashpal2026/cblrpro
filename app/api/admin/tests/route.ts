@@ -10,6 +10,7 @@ export async function POST(request: Request) {
     .insert({
       title: body.title,
       category: body.category,
+      exam_type: body.exam_type || "both",
       duration_minutes: body.duration_minutes,
       display_order: body.display_order || 0,
     })

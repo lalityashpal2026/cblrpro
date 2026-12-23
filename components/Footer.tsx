@@ -20,7 +20,7 @@ export default function Footer() {
           <div>
             <h4 className="text-sm font-semibold text-slate-900">Quick Links</h4>
             <ul className="mt-3 space-y-2 text-sm text-slate-500">
-              <li><Link href="/test-series" className="hover:text-brand-600">Test Series</Link></li>
+              <li><Link href="/#pricing" className="hover:text-brand-600">Plans</Link></li>
               <li><Link href="/login" className="hover:text-brand-600">Student Login</Link></li>
               <li><Link href="/about" className="hover:text-brand-600">About Us</Link></li>
               <li><Link href="/contact" className="hover:text-brand-600">Contact</Link></li>

@@ -3,6 +3,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { createClient } from "@/lib/supabase/server";
 import LogoutButton from "@/components/LogoutButton";
+import { PLANS } from "@/lib/plans";
 
 export default async function DashboardPage() {
   const supabase = createClient();
@@ -16,24 +17,33 @@ export default async function DashboardPage() {
     .eq("id", user!.id)
     .single();
 
-  const { data: activeSub } = await supabase
+  const { data: activeSubs } = await supabase
     .from("subscriptions")
     .select("*")
     .eq("user_id", user!.id)
     .eq("status", "active")
     .gt("expires_at", new Date().toISOString())
-    .order("expires_at", { ascending: false })
-    .maybeSingle();
+    .order("expires_at", { ascending: false });
 
-  const hasAccess = !!activeSub;
+  const hasAccess = (activeSubs?.length || 0) > 0;
+  // which exam types the student currently has paid access to
+  const allowedExamTypes = new Set(
+    (activeSubs || []).map((s) => PLANS[s.plan_type as keyof typeof PLANS]?.examType).filter(Boolean)
+  );
+  const latestExpiry = activeSubs?.[0]?.expires_at;
 
-  const { data: tests } = hasAccess
+  const { data: allTests } = hasAccess
     ? await supabase
         .from("tests")
         .select("*")
         .eq("is_published", true)
         .order("display_order", { ascending: true })
     : { data: [] };
+
+  // only show tests that match a plan the student has bought ('both' is always visible)
+  const tests = (allTests || []).filter(
+    (t) => t.exam_type === "both" || allowedExamTypes.has(t.exam_type)
+  );
 
   const { data: attempts } = await supabase
     .from("test_attempts")
@@ -60,7 +70,7 @@ export default async function DashboardPage() {
             </h1>
             <p className="mt-1 text-sm text-slate-500">
               {hasAccess
-                ? `Aapka plan ${new Date(activeSub.expires_at).toLocaleDateString("en-IN")} tak active hai.`
+                ? `Aapka plan (${(activeSubs || []).map((s) => s.plan_name).join(", ")}) ${new Date(latestExpiry).toLocaleDateString("en-IN")} tak active hai.`
                 : "Abhi aapka koi active plan nahi hai."}
             </p>
           </div>
@@ -70,13 +80,13 @@ export default async function DashboardPage() {
         {!hasAccess && (
           <div className="card mt-6 flex flex-col items-start gap-4 border-amber-200 bg-amber-50 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-semibold text-amber-900">Test Series Activate Kijiye</h3>
+              <h3 className="font-semibold text-amber-900">Koi Plan Activate Kijiye</h3>
               <p className="mt-1 text-sm text-amber-800">
-                ₹1,000 mein 1 saal ki validity ke saath sabhi tests khol dijiye.
+                F-Card Pro Batch ya G-Card Fast-Track lekar sabhi tests khol dijiye.
               </p>
             </div>
-            <Link href="/test-series" className="btn-primary whitespace-nowrap">
-              Abhi Activate Karein
+            <Link href="/#pricing" className="btn-primary whitespace-nowrap">
+              Plans Dekhein
             </Link>
           </div>
         )}
@@ -86,9 +96,9 @@ export default async function DashboardPage() {
 
           {!hasAccess ? (
             <p className="mt-3 text-sm text-slate-500">
-              Test series activate karne ke baad yahan sabhi tests dikhenge.
+              Plan activate karne ke baad yahan sabhi tests dikhenge.
             </p>
-          ) : tests && tests.length > 0 ? (
+          ) : tests.length > 0 ? (
             <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {tests.map((test) => {
                 const bestAttempt = bestAttemptByTest.get(test.id);

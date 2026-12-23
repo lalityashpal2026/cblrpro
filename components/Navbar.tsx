@@ -34,8 +34,8 @@ export default function Navbar() {
           <Link href="/" className="text-sm font-medium text-slate-600 hover:text-brand-600">
             Home
           </Link>
-          <Link href="/test-series" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-            Test Series
+          <Link href="/#pricing" className="text-sm font-medium text-slate-600 hover:text-brand-600">
+            Plans
           </Link>
           <Link href="/about" className="text-sm font-medium text-slate-600 hover:text-brand-600">
             About
@@ -81,7 +81,7 @@ export default function Navbar() {
         <div className="border-t border-slate-200 bg-white px-4 pb-4 pt-2 md:hidden">
           <div className="flex flex-col gap-3">
             <Link href="/" className="py-1 text-sm font-medium text-slate-700">Home</Link>
-            <Link href="/test-series" className="py-1 text-sm font-medium text-slate-700">Test Series</Link>
+            <Link href="/#pricing" className="py-1 text-sm font-medium text-slate-700">Plans</Link>
             <Link href="/about" className="py-1 text-sm font-medium text-slate-700">About</Link>
             <Link href="/contact" className="py-1 text-sm font-medium text-slate-700">Contact</Link>
             <div className="mt-2 flex gap-3">

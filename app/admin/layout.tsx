@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createAdminClient } from "@/lib/supabase/server";
 import LogoutButton from "@/components/LogoutButton";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -11,11 +11,18 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   if (!user) redirect("/login");
 
-  const { data: profile } = await supabase
+  // Use the service-role client here so the admin check never depends on
+  // RLS/cookie-session behavior — it reads is_admin directly, bypassing RLS.
+  const adminDb = createAdminClient();
+  const { data: profile, error: profileError } = await adminDb
     .from("profiles")
     .select("is_admin, full_name")
     .eq("id", user.id)
     .single();
+
+  if (profileError) {
+    console.error("Admin check failed:", profileError.message, "for user", user.id);
+  }
 
   if (!profile?.is_admin) {
     redirect("/dashboard");

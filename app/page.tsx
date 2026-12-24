@@ -372,28 +372,28 @@ export default function HomePage() {
           </div>
           <div className="lp-cards-4">
             <div className="lp-info-card">
-              <span className="lp-card-label">Exam Mode</span>
+              <span className="lp-card-label">Stage 1 · Exam Mode</span>
               <h3>Computer-Based Test</h3>
               <p>Objective MCQs conducted across designated centers in India.</p>
             </div>
             <div className="lp-info-card">
-              <span className="lp-card-label">Duration</span>
+              <span className="lp-card-label">Stage 1 · Duration</span>
               <h3>2.5 Hours (150 Mins)</h3>
               <p>150 multiple-choice questions — average 1 minute per question.</p>
             </div>
             <div className="lp-info-card">
-              <span className="lp-card-label">Marking</span>
+              <span className="lp-card-label">Stage 1 · Marking</span>
               <h3>+3 Correct / -1 Wrong</h3>
               <p>No negative marking for unattempted questions. Accuracy is key.</p>
             </div>
             <div className="lp-info-card">
-              <span className="lp-card-label">Pass Criteria</span>
+              <span className="lp-card-label">Stage 1 · Pass Criteria</span>
               <h3>60% (270 / 450)</h3>
               <p>Minimum 270 marks required to qualify for the oral interview.</p>
             </div>
             <div className="lp-info-card">
-              <span className="lp-card-label">Second Stage</span>
-              <h3>Oral Interview</h3>
+              <span className="lp-card-label">Stage 2 · Oral Interview</span>
+              <h3>By Invitation Only</h3>
               <p>Students who pass the Stage 1 written exam appear for the Stage 2 oral interview before the licence is granted.</p>
             </div>
           </div>

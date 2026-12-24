@@ -95,25 +95,6 @@ export default function HomePage() {
     showToast("Logged out successfully.");
   }
 
-  // ---------- Score Simulator ----------
-  const [correct, setCorrect] = useState(100);
-  const [wrong, setWrong] = useState(20);
-  const skipped = 150 - correct - wrong;
-  const score = correct * 3 - wrong;
-  const accuracy = correct + wrong > 0 ? ((correct / (correct + wrong)) * 100).toFixed(1) : "0.0";
-
-  function onCorrectChange(v: number) {
-    let w = wrong;
-    if (v + w > 150) w = 150 - v;
-    setCorrect(v);
-    setWrong(w);
-  }
-  function onWrongChange(v: number) {
-    let c = correct;
-    if (c + v > 150) v = 150 - c;
-    setWrong(v);
-  }
-
   // ---------- Syllabus Explorer ----------
   const [syllabusCat, setSyllabusCat] = useState("all");
   const filteredSyllabus = syllabusCat === "all" ? SYLLABUS_DATA : SYLLABUS_DATA.filter((i) => i.cat === syllabusCat);
@@ -305,7 +286,6 @@ export default function HomePage() {
           </a>
           <nav className={`lp-nav-links ${menuOpen ? "lp-open" : ""}`}>
             <a href="#exam-snapshot" onClick={() => setMenuOpen(false)}>2027 Exam</a>
-            <a href="#simulator" onClick={() => setMenuOpen(false)}>Score Simulator</a>
             <Link href="/syllabus" onClick={() => setMenuOpen(false)}>Syllabus</Link>
             <a href="#eligibility" onClick={() => setMenuOpen(false)}>Eligibility</a>
             <a href="#pricing" onClick={() => setMenuOpen(false)}>Plans</a>
@@ -415,39 +395,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Score Simulator */}
-      <section id="simulator" className="lp-section lp-section-alt">
-        <div className="lp-container">
-          <div className="lp-section-head">
-            <h2>Exam Pattern & Score Simulator</h2>
-            <p>Adjust your expected correct and wrong answers to check if you clear the 270/450 cutoff.</p>
-          </div>
-          <div className="lp-simulator-box">
-            <div className="lp-sim-controls">
-              <div className="lp-control-group">
-                <label>Correct Answers: <strong>{correct}</strong></label>
-                <input type="range" min={0} max={150} value={correct} onChange={(e) => onCorrectChange(Number(e.target.value))} />
-              </div>
-              <div className="lp-control-group">
-                <label>Wrong Answers: <strong>{wrong}</strong></label>
-                <input type="range" min={0} max={150} value={wrong} onChange={(e) => onWrongChange(Number(e.target.value))} />
-              </div>
-              <div className="lp-sim-meta">
-                <span>Unattempted: <strong>{skipped}</strong> / 150</span>
-                <span>Accuracy: <strong>{accuracy}%</strong></span>
-              </div>
-            </div>
-            <div className="lp-sim-result">
-              <div className="lp-score-label">Estimated Score</div>
-              <div className="lp-score-big">{score} <small>/ 450</small></div>
-              <div className={`lp-score-status ${score >= 270 ? "lp-pass" : "lp-fail"}`}>
-                {score >= 270 ? "QUALIFIED (Above 270 Cutoff)" : `NEED ${270 - score} MORE MARKS`}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Pricing */}
       <section id="pricing" className="lp-section">
         <div className="lp-container">
@@ -462,7 +409,6 @@ export default function HomePage() {
               <ul className="lp-check-list">
                 <li>Syllabus Explorer & Eligibility Checker</li>
                 <li>Mini-Mock Quiz (5 Questions)</li>
-                <li>Exam Pattern & Score Simulator</li>
                 <li>Basic Study Roadmap PDF</li>
               </ul>
               {user ? (

@@ -244,6 +244,7 @@ export default function HomePage() {
             <Link href="/syllabus" onClick={() => setMenuOpen(false)}>Syllabus</Link>
             <a href="#eligibility" onClick={() => setMenuOpen(false)}>Eligibility</a>
             <a href="#pricing" onClick={() => setMenuOpen(false)}>Plans</a>
+            <a href="#founder" onClick={() => setMenuOpen(false)}>About</a>
             <Link href="/resources" onClick={() => setMenuOpen(false)}>Resources</Link>
           </nav>
           {user ? (
@@ -269,12 +270,12 @@ export default function HomePage() {
       <section className="lp-hero">
         <div className="lp-container lp-hero-grid">
           <div className="lp-hero-content">
-            <div className="lp-pill-tag">Target: March 2027 CBLR F-Card & G-Card Exam</div>
+            <div className="lp-pill-tag">Aspire Academy · Target: March 2027 CBLR F-Card & G-Card Exam</div>
             <h1>
-              Crack the <span className="lp-accent">CBLR Exam</span> with Practical Customs Mentorship
+              Crack the <span className="lp-accent">CBLR Exam</span> with Aspire Academy's Practical Customs Mentorship
             </h1>
             <p className="lp-hero-sub">
-              Structured coaching by an active F-Card holder & Customs Broker. Master Customs Act 1962, Tariff, ICEGATE, SWIFT, and Regulation 6(7) with real-world case studies and mock tests.
+              Structured coaching by an active F-Card holder & Customs Broker with 10+ years of industry experience. Master Customs Act 1962, Tariff, ICEGATE, SWIFT, and Regulation 6(7) with real-world case studies and mock tests.
             </p>
             <div className="lp-hero-cta">
               <a href="#pricing" className="lp-btn lp-btn-primary lp-btn-lg">Explore Courses & Plans</a>
@@ -543,6 +544,27 @@ export default function HomePage() {
                 <div className="lp-faq-a">{f.a}</div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Founder / About */}
+      <section id="founder" className="lp-section lp-section-alt">
+        <div className="lp-container">
+          <div className="lp-founder-card">
+            <div className="lp-founder-avatar" aria-hidden="true">
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="8" r="4" fill="#f59e0b" />
+                <path d="M4 20c0-4.4 3.6-7 8-7s8 2.6 8 7" stroke="#f59e0b" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+            </div>
+            <div className="lp-founder-text">
+              <span className="lp-card-label">Founder, Aspire Academy</span>
+              <h3>Mentorship From Someone Who's Done the Job</h3>
+              <p>
+                Aspire Academy is run by a practicing Customs Broker with 10+ years of hands-on CHA / customs broking experience — not a generic exam-prep tutor. Every topic is taught with real shipment, documentation, and ICEGATE case studies from the field.
+              </p>
+            </div>
           </div>
         </div>
       </section>

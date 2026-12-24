@@ -24,6 +24,11 @@
 .lp-nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
 .lp-brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; color: var(--navy); }
 .lp-logo-mark { display: block; flex-shrink: 0; }
+.lp-founder-card { display: flex; align-items: center; gap: 28px; max-width: 760px; margin: 0 auto; background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px; }
+.lp-founder-avatar { flex-shrink: 0; width: 88px; height: 88px; border-radius: 50%; background: var(--navy); display: flex; align-items: center; justify-content: center; }
+.lp-founder-text h3 { margin: 6px 0 10px; color: var(--navy); }
+.lp-founder-text p { color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 640px) { .lp-founder-card { flex-direction: column; text-align: center; } }
 .lp-footer-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--white); }
 .lp-nav-links { display: flex; gap: 20px; font-size: 0.95rem; font-weight: 500; color: var(--muted); }
 .lp-nav-links a:hover { color: var(--navy); }

@@ -231,7 +231,10 @@ export default function HomePage() {
       <header className="lp-navbar">
         <div className="lp-container lp-nav-inner">
           <a href="#" className="lp-brand">
-            <span className="lp-brand-badge">AA</span>
+            <svg className="lp-logo-mark" width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20 2 L36 8 V19 C36 29 29.5 35.5 20 38 C10.5 35.5 4 29 4 19 V8 Z" fill="#0f172a" stroke="#f59e0b" strokeWidth="1.5" />
+              <text x="20" y="24.5" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="13" fill="#f59e0b">AA</text>
+            </svg>
             <span>
               Aspire <strong>Academy</strong>
             </span>
@@ -663,6 +666,13 @@ export default function HomePage() {
       {/* Footer */}
       <footer className="lp-footer">
         <div className="lp-container lp-footer-inner">
+          <div className="lp-footer-brand">
+            <svg className="lp-logo-mark lp-logo-mark-sm" width="28" height="28" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M20 2 L36 8 V19 C36 29 29.5 35.5 20 38 C10.5 35.5 4 29 4 19 V8 Z" fill="#f59e0b" stroke="#0f172a" strokeWidth="1.5" />
+              <text x="20" y="24.5" textAnchor="middle" fontFamily="Arial, sans-serif" fontWeight="800" fontSize="13" fill="#0f172a">AA</text>
+            </svg>
+            <span>Aspire Academy</span>
+          </div>
           <p>© {new Date().getFullYear()} Aspire Academy (cblrexam.com). All rights reserved.</p>
           <p>Built for CBLR F-Card & G-Card Aspirants</p>
         </div>

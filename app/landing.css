@@ -23,7 +23,8 @@
 .lp-navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
 .lp-nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
 .lp-brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; color: var(--navy); }
-.lp-brand-badge { background: var(--navy); color: var(--amber); font-weight: 800; padding: 6px 10px; border-radius: 8px; font-size: 0.9rem; }
+.lp-logo-mark { display: block; flex-shrink: 0; }
+.lp-footer-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--white); }
 .lp-nav-links { display: flex; gap: 20px; font-size: 0.95rem; font-weight: 500; color: var(--muted); }
 .lp-nav-links a:hover { color: var(--navy); }
 .lp-nav-actions, .lp-nav-user { display: flex; align-items: center; gap: 10px; }

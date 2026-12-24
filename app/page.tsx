@@ -306,7 +306,7 @@ export default function HomePage() {
           <nav className={`lp-nav-links ${menuOpen ? "lp-open" : ""}`}>
             <a href="#exam-snapshot" onClick={() => setMenuOpen(false)}>2027 Exam</a>
             <a href="#simulator" onClick={() => setMenuOpen(false)}>Score Simulator</a>
-            <a href="#syllabus" onClick={() => setMenuOpen(false)}>Syllabus</a>
+            <Link href="/syllabus" onClick={() => setMenuOpen(false)}>Syllabus</Link>
             <a href="#eligibility" onClick={() => setMenuOpen(false)}>Eligibility</a>
             <a href="#pricing" onClick={() => setMenuOpen(false)}>Plans</a>
             <a href="#mock-quiz" onClick={() => setMenuOpen(false)}>Free Mock</a>
@@ -564,6 +564,11 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+          <p style={{ marginTop: "1.5rem", textAlign: "center" }}>
+            <Link href="/syllabus" className="lp-btn lp-btn-outline lp-btn-sm">
+              View Full CBLR Syllabus →
+            </Link>
+          </p>
         </div>
       </section>
 

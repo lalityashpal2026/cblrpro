@@ -548,7 +548,7 @@ export default function HomePage() {
       </section>
 
       {/* Counselling Form */}
-      <section id="contact" className="lp-section lp-section-alt">
+      <section id="contact" className="lp-section lp-contact-section">
         <div className="lp-container">
           <div className="lp-section-head">
             <h2>Book a Free Counselling Call</h2>

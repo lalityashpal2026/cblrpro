@@ -66,6 +66,10 @@
 /* Sections */
 .lp-section { padding: 64px 0; }
 .lp-section-alt { background: var(--white); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.lp-contact-section { background: linear-gradient(135deg, var(--navy) 0%, #1e3a5f 100%); border-top: none; border-bottom: none; }
+.lp-contact-section .lp-section-head h2 { color: var(--white); }
+.lp-contact-section .lp-section-head p { color: #cbd5e1; }
+.lp-contact-section .lp-contact-info { background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); }
 .lp-section-head { text-align: center; max-width: 640px; margin: 0 auto 40px; }
 .lp-section-head h2 { font-size: 2rem; color: var(--navy); margin-bottom: 8px; }
 .lp-section-head p { color: var(--muted); }

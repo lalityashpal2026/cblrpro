@@ -523,9 +523,6 @@ export default function HomePage() {
               <p>A certificate from a Scheduled Bank, or other proof acceptable to the Commissioner, showing assets of not less than five lakh rupees.</p>
             </div>
           </div>
-          <p className="lp-tiny-note" style={{ marginBottom: "24px" }}>
-            Retired Group A IRS (Customs &amp; Central Excise) officers with 5+ years in a Group A post are exempt from the qualification clause above, if the other conditions are met.
-          </p>
         </div>
       </section>
 

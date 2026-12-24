@@ -23,7 +23,6 @@ const FAQS = [
   { q: "Is the oral interview compulsory after the written exam?", a: "Yes. Only candidates who clear the Stage 1 written exam appear for the Stage 2 oral interview conducted by NACIN. Both stages must be cleared before the licence is granted." },
   { q: "Once I get the licence, how long is it valid?", a: "Following a 2021 amendment to CBLR 2018, Customs Broker licences now have lifetime validity instead of the earlier 10-year term. A licence lapses only if the holder stays inactive for a continuous year, or is revoked under the regulations." },
   { q: "How often is the CBLR exam conducted?", a: "NACIN invites applications once a year, with the written exam typically held in the first quarter of the following year. Exact dates are announced on the CBIC and NACIN websites." },
-  { q: "Who is eligible to apply for the F-Card exam?", a: "In short: an Indian citizen holding Aadhaar and PAN, with a clean legal record, and either a graduate degree plus a relevant professional qualification or diploma, or at least two years as a G-Card holder, along with proof of assets of ₹5,00,000 or more. See the full Regulation 5 criteria above." },
   { q: "How does the payment and subscription activation work?", a: "Once logged in, click any Subscribe button to open Razorpay checkout. After payment is verified your plan is activated instantly." },
   { q: "Is the course fee refundable?", a: "No. Once the fee is paid, it is non-refundable under any circumstances." },
 ];

@@ -310,7 +310,7 @@ export default function HomePage() {
             <a href="#eligibility" onClick={() => setMenuOpen(false)}>Eligibility</a>
             <a href="#pricing" onClick={() => setMenuOpen(false)}>Plans</a>
             <a href="#mock-quiz" onClick={() => setMenuOpen(false)}>Free Mock</a>
-            <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+            <Link href="/resources" onClick={() => setMenuOpen(false)}>Resources</Link>
           </nav>
           {user ? (
             <div className="lp-nav-user">

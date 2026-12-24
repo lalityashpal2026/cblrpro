@@ -394,7 +394,7 @@ export default function HomePage() {
             <div className="lp-info-card">
               <span className="lp-card-label">Second Stage</span>
               <h3>Oral Interview</h3>
-              <p>Candidates who clear the written exam appear for an oral/interview round before the licence is granted.</p>
+              <p>Students who pass the Stage 1 written exam appear for the Stage 2 oral interview before the licence is granted.</p>
             </div>
           </div>
         </div>

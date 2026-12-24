@@ -535,6 +535,44 @@ export default function HomePage() {
             <h2>Regulation 5 Eligibility Checker</h2>
             <p>Check if you meet the educational and experience requirements for the F-Card exam.</p>
           </div>
+
+          <h3 className="lp-stage-heading">Regulation 5 — Eligibility Criteria (CBLR 2018, as amended)</h3>
+          <div className="lp-cards-4" style={{ marginBottom: "40px" }}>
+            <div className="lp-info-card">
+              <span className="lp-card-label">Citizenship & Capacity</span>
+              <h3>Citizen of India</h3>
+              <p>Must be of sound mind and not adjudicated insolvent.</p>
+            </div>
+            <div className="lp-info-card">
+              <span className="lp-card-label">Identity Documents</span>
+              <h3>Aadhaar & PAN</h3>
+              <p>Must hold a valid Aadhaar number and a valid PAN card.</p>
+            </div>
+            <div className="lp-info-card">
+              <span className="lp-card-label">Clean Record</span>
+              <h3>No Penalty or Conviction</h3>
+              <p>Not penalised under the Customs Act, Central Excise Act 1944, Finance Act 1994, CGST/IGST Act 2017, and not convicted by a court, with no criminal proceeding pending.</p>
+            </div>
+            <div className="lp-info-card">
+              <span className="lp-card-label">Qualification — Route A</span>
+              <h3>Graduate + Professional Degree</h3>
+              <p>Graduate from a recognised university, plus CA / CS / MBA / LLM / ACMA / FCMA (or equivalent), or a Diploma in Customs Clearance work from a recognised institute.</p>
+            </div>
+            <div className="lp-info-card">
+              <span className="lp-card-label">Qualification — Route B</span>
+              <h3>2+ Years as G-Card Holder</h3>
+              <p>At least two years' experience in customs broker work as a G-Card holder, in place of Route A's degree.</p>
+            </div>
+            <div className="lp-info-card">
+              <span className="lp-card-label">Financial Viability</span>
+              <h3>Assets ≥ ₹5,00,000</h3>
+              <p>A certificate from a Scheduled Bank, or other proof acceptable to the Commissioner, showing assets of not less than five lakh rupees.</p>
+            </div>
+          </div>
+          <p className="lp-tiny-note" style={{ marginBottom: "24px" }}>
+            Retired Group A IRS (Customs &amp; Central Excise) officers with 5+ years in a Group A post are exempt from the qualification clause above, if the other conditions are met.
+          </p>
+
           <div className="lp-elig-card">
             <div className="lp-form-row">
               <div className="lp-form-group">

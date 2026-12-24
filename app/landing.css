@@ -71,6 +71,8 @@
 .lp-section-head p { color: var(--muted); }
 
 /* Cards */
+.lp-stage-heading { font-size: 1rem; font-weight: 600; letter-spacing: 0.02em; color: var(--navy); margin: 0 0 16px; padding-bottom: 8px; border-bottom: 2px solid var(--border); }
+.lp-stage-heading-2 { margin-top: 32px; }
 .lp-cards-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
 .lp-info-card { background: var(--white); padding: 24px; border-radius: var(--radius); border: 1px solid var(--border); }
 .lp-card-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--amber-dark); font-weight: 700; }

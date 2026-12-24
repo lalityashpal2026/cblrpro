@@ -370,29 +370,34 @@ export default function HomePage() {
             <h2>CBLR 2027 Exam Snapshot</h2>
             <p>Everything you need to know about the upcoming Customs Brokers Licensing Examination.</p>
           </div>
+          <h3 className="lp-stage-heading">Stage 1 — Written Exam</h3>
           <div className="lp-cards-4">
             <div className="lp-info-card">
-              <span className="lp-card-label">Stage 1 · Exam Mode</span>
+              <span className="lp-card-label">Exam Mode</span>
               <h3>Computer-Based Test</h3>
               <p>Objective MCQs conducted across designated centers in India.</p>
             </div>
             <div className="lp-info-card">
-              <span className="lp-card-label">Stage 1 · Duration</span>
+              <span className="lp-card-label">Duration</span>
               <h3>2.5 Hours (150 Mins)</h3>
               <p>150 multiple-choice questions — average 1 minute per question.</p>
             </div>
             <div className="lp-info-card">
-              <span className="lp-card-label">Stage 1 · Marking</span>
+              <span className="lp-card-label">Marking</span>
               <h3>+3 Correct / -1 Wrong</h3>
               <p>No negative marking for unattempted questions. Accuracy is key.</p>
             </div>
             <div className="lp-info-card">
-              <span className="lp-card-label">Stage 1 · Pass Criteria</span>
+              <span className="lp-card-label">Pass Criteria</span>
               <h3>60% (270 / 450)</h3>
               <p>Minimum 270 marks required to qualify for the oral interview.</p>
             </div>
+          </div>
+
+          <h3 className="lp-stage-heading lp-stage-heading-2">Stage 2 — Oral Interview</h3>
+          <div className="lp-cards-4">
             <div className="lp-info-card">
-              <span className="lp-card-label">Stage 2 · Oral Interview</span>
+              <span className="lp-card-label">Eligibility</span>
               <h3>By Invitation Only</h3>
               <p>Students who pass the Stage 1 written exam appear for the Stage 2 oral interview before the licence is granted.</p>
             </div>

@@ -391,6 +391,11 @@ export default function HomePage() {
               <h3>60% (270 / 450)</h3>
               <p>Minimum 270 marks required to qualify for the oral interview.</p>
             </div>
+            <div className="lp-info-card">
+              <span className="lp-card-label">Second Stage</span>
+              <h3>Oral Interview</h3>
+              <p>Candidates who clear the written exam appear for an oral/interview round before the licence is granted.</p>
+            </div>
           </div>
         </div>
       </section>

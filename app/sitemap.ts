@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/resources`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     { url: `${siteUrl}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/contact`, lastModified: now, changeFrequency: "monthly", priority: 0.6 },
-    { url: `${siteUrl}/login`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${siteUrl}/signup`, lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+    // /login and /signup intentionally excluded: no unique content for
+    // searchers, and now noindexed (see app/login/layout.tsx, app/signup/layout.tsx).
   ];
 }

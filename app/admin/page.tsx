@@ -2,6 +2,7 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import PublishToggle from "@/components/admin/PublishToggle";
 import FreeToggle from "@/components/admin/FreeToggle";
+import DeleteTestButton from "@/components/admin/DeleteTestButton";
 
 export default async function AdminHomePage() {
   const supabase = createClient();
@@ -51,12 +52,15 @@ export default async function AdminHomePage() {
                   <PublishToggle testId={test.id} isPublished={test.is_published} />
                 </td>
                 <td className="px-4 py-3">
-                  <Link
-                    href={`/admin/tests/${test.id}/questions`}
-                    className="font-medium text-brand-600 hover:underline"
-                  >
-                    Add Questions →
-                  </Link>
+                  <div className="flex items-center gap-4">
+                    <Link
+                      href={`/admin/tests/${test.id}/questions`}
+                      className="font-medium text-brand-600 hover:underline"
+                    >
+                      Add Questions →
+                    </Link>
+                    <DeleteTestButton testId={test.id} testTitle={test.title} />
+                  </div>
                 </td>
               </tr>
             ))}

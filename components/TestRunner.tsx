@@ -28,7 +28,12 @@ type SavedProgress = {
   answers: Record<string, "A" | "B" | "C" | "D">;
   currentIndex: number;
   endsAt: number; // epoch ms - fixed at test start, so refreshing never grants extra time
+  visited?: string[];
+  markedForReview?: string[];
 };
+
+// Standard Indian competitive-exam (SSC/CAT-style) palette color coding.
+const PALETTE_SECTION_SIZE = 50;
 
 export default function TestRunner({
   test,
@@ -55,6 +60,13 @@ export default function TestRunner({
   const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>(
     initial?.answers || {}
   );
+  const [visited, setVisited] = useState<Set<string>>(
+    () => new Set(initial?.visited || (questions[initial?.currentIndex || 0] ? [questions[initial?.currentIndex || 0].id] : []))
+  );
+  const [markedForReview, setMarkedForReview] = useState<Set<string>>(
+    () => new Set(initial?.markedForReview || [])
+  );
+  const [paletteSection, setPaletteSection] = useState(0);
   const endsAtRef = useRef<number>(initial?.endsAt || Date.now() + test.duration_minutes * 60 * 1000);
   const [secondsLeft, setSecondsLeft] = useState(() =>
     Math.max(0, Math.round((endsAtRef.current - Date.now()) / 1000))
@@ -71,12 +83,26 @@ export default function TestRunner({
   // Autosave on every change - purely local, so it keeps working with no internet at all
   useEffect(() => {
     try {
-      const progress: SavedProgress = { answers, currentIndex, endsAt: endsAtRef.current };
+      const progress: SavedProgress = {
+        answers,
+        currentIndex,
+        endsAt: endsAtRef.current,
+        visited: Array.from(visited),
+        markedForReview: Array.from(markedForReview),
+      };
       window.localStorage.setItem(key, JSON.stringify(progress));
     } catch {
       // localStorage can be unavailable (private mode, full quota) - safe to ignore
     }
-  }, [answers, currentIndex, key]);
+  }, [answers, currentIndex, visited, markedForReview, key]);
+
+  // Mark the current question visited, and keep the palette tab in sync with it.
+  useEffect(() => {
+    const q = questions[currentIndex];
+    if (!q) return;
+    setVisited((prev) => (prev.has(q.id) ? prev : new Set(prev).add(q.id)));
+    setPaletteSection(Math.floor(currentIndex / PALETTE_SECTION_SIZE));
+  }, [currentIndex, questions]);
 
   // Warn before an accidental tab close / refresh while a test is still in progress
   useEffect(() => {
@@ -161,9 +187,53 @@ export default function TestRunner({
   const timeDisplay = `${hours > 0 ? hours + ":" : ""}${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
   const timeCritical = secondsLeft <= 300; // last 5 minutes
 
+  const totalMarked = markedForReview.size;
+
   function selectOption(opt: "A" | "B" | "C" | "D") {
     setAnswers((prev) => ({ ...prev, [question.id]: opt }));
   }
+
+  function toggleMarkForReview() {
+    setMarkedForReview((prev) => {
+      const next = new Set(prev);
+      if (next.has(question.id)) next.delete(question.id);
+      else next.add(question.id);
+      return next;
+    });
+  }
+
+  function goToIndex(idx: number) {
+    setCurrentIndex(idx);
+  }
+
+  function markForReviewAndNext() {
+    setMarkedForReview((prev) => new Set(prev).add(question.id));
+    setCurrentIndex((i) => Math.min(questions.length - 1, i + 1));
+  }
+
+  // Palette cell state, in the order Indian competitive exams (SSC/CAT-style) use it.
+  function questionState(q: Question): "answered" | "markedAnswered" | "marked" | "notAnswered" | "notVisited" {
+    const isAnswered = !!answers[q.id];
+    const isMarked = markedForReview.has(q.id);
+    const isVisited = visited.has(q.id);
+    if (isAnswered && isMarked) return "markedAnswered";
+    if (isMarked) return "marked";
+    if (isAnswered) return "answered";
+    if (isVisited) return "notAnswered";
+    return "notVisited";
+  }
+
+  const paletteStateClasses: Record<ReturnType<typeof questionState>, string> = {
+    answered: "bg-green-500 text-white",
+    notAnswered: "bg-red-500 text-white",
+    marked: "bg-purple-500 text-white",
+    markedAnswered: "bg-orange-500 text-white",
+    notVisited: "bg-slate-100 text-slate-600",
+  };
+
+  const sectionCount = Math.ceil(questions.length / PALETTE_SECTION_SIZE);
+  const sectionStart = paletteSection * PALETTE_SECTION_SIZE;
+  const sectionEnd = Math.min(questions.length, sectionStart + PALETTE_SECTION_SIZE);
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -237,7 +307,7 @@ export default function TestRunner({
             })}
           </div>
 
-          <div className="mt-8 flex items-center justify-between">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
             <button
               onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
               disabled={currentIndex === 0}
@@ -245,6 +315,23 @@ export default function TestRunner({
             >
               ← Previous
             </button>
+
+            <button
+              onClick={toggleMarkForReview}
+              className={`rounded-lg border-2 px-4 py-2 text-sm font-semibold transition ${
+                markedForReview.has(question.id)
+                  ? "border-purple-500 bg-purple-50 text-purple-700"
+                  : "border-slate-200 text-slate-600 hover:border-slate-300"
+              }`}
+            >
+              {markedForReview.has(question.id) ? "✓ Marked for Review" : "Mark for Review"}
+            </button>
+
+            {currentIndex !== questions.length - 1 && (
+              <button onClick={markForReviewAndNext} className="btn-secondary">
+                Mark for Review &amp; Next
+              </button>
+            )}
 
             {currentIndex === questions.length - 1 ? (
               <button
@@ -269,36 +356,70 @@ export default function TestRunner({
 
         {/* Question palette */}
         <div className="card h-fit p-5">
-          <h3 className="text-sm font-semibold text-slate-900">Question Palette</h3>
+          <div className="flex items-center justify-between">
+            <h3 className="text-sm font-semibold text-slate-900">Question Palette</h3>
+            <span className="text-xs font-medium text-slate-500">
+              {totalAnswered}/{questions.length} answered
+              {totalMarked > 0 ? ` · ${totalMarked} marked` : ""}
+            </span>
+          </div>
+
+          {sectionCount > 1 && (
+            <div className="mt-3 flex gap-1.5">
+              {Array.from({ length: sectionCount }).map((_, s) => {
+                const start = s * PALETTE_SECTION_SIZE + 1;
+                const end = Math.min(questions.length, start + PALETTE_SECTION_SIZE - 1);
+                return (
+                  <button
+                    key={s}
+                    onClick={() => setPaletteSection(s)}
+                    className={`flex-1 rounded-md px-2 py-1.5 text-xs font-semibold transition ${
+                      paletteSection === s
+                        ? "bg-brand-600 text-white"
+                        : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    }`}
+                  >
+                    {start}-{end}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
           <div className="mt-4 grid grid-cols-6 gap-2 lg:grid-cols-5">
-            {questions.map((q, idx) => {
-              const answered = !!answers[q.id];
+            {questions.slice(sectionStart, sectionEnd).map((q, i) => {
+              const idx = sectionStart + i;
               const isCurrent = idx === currentIndex;
+              const state = questionState(q);
               return (
                 <button
                   key={q.id}
-                  onClick={() => setCurrentIndex(idx)}
-                  className={`flex h-9 w-9 items-center justify-center rounded-lg text-xs font-semibold ${
-                    isCurrent
-                      ? "ring-2 ring-brand-600"
-                      : ""
-                  } ${
-                    answered
-                      ? "bg-green-100 text-green-800"
-                      : "bg-slate-100 text-slate-600"
-                  }`}
+                  onClick={() => goToIndex(idx)}
+                  className={`flex h-9 w-9 items-center justify-center rounded-lg text-xs font-semibold transition ${
+                    isCurrent ? "ring-2 ring-offset-1 ring-brand-600" : ""
+                  } ${paletteStateClasses[state]}`}
                 >
                   {idx + 1}
                 </button>
               );
             })}
           </div>
+
           <div className="mt-4 space-y-1.5 text-xs text-slate-500">
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded bg-green-100" /> Answered
+              <span className="h-3 w-3 rounded bg-green-500" /> Answered
             </div>
             <div className="flex items-center gap-2">
-              <span className="h-3 w-3 rounded bg-slate-100" /> Not Answered
+              <span className="h-3 w-3 rounded bg-red-500" /> Not Answered
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="h-3 w-3 rounded bg-purple-500" /> Marked for Review
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="h-3 w-3 rounded bg-orange-500" /> Answered &amp; Marked for Review
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="h-3 w-3 rounded bg-slate-100" /> Not Visited
             </div>
           </div>
 

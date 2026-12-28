@@ -98,40 +98,62 @@ export default async function DashboardPage() {
           <h2 className="text-lg font-semibold text-slate-900">Your Tests</h2>
 
           {tests.length > 0 ? (
-            <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {tests.map((test) => {
-                const bestAttempt = bestAttemptByTest.get(test.id);
+            <div className="mt-4 space-y-10">
+              {(
+                [
+                  { key: "sectional", label: "Sectional Tests" },
+                  { key: "combined", label: "Full Length Mock Tests" },
+                  { key: "previous_year", label: "Previous Year Questions" },
+                ] as const
+              ).map(({ key, label }) => {
+                const group = tests.filter((t) => (t.category || "sectional") === key);
+                if (group.length === 0) return null;
                 return (
-                  <div key={test.id} className="card p-5">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
-                        {test.category === "combined"
-                          ? "Combined Mock"
-                          : test.category === "previous_year"
-                          ? "Previous Year"
-                          : "Sectional"}
+                  <div key={key}>
+                    <h3 className="flex items-center gap-2 text-base font-semibold text-slate-800">
+                      {label}
+                      <span className="inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-500">
+                        {group.length}
                       </span>
-                      {test.is_free && (
-                        <span className="inline-flex rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">
-                          Free
-                        </span>
-                      )}
+                    </h3>
+                    <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {group.map((test) => {
+                        const bestAttempt = bestAttemptByTest.get(test.id);
+                        return (
+                          <div key={test.id} className="card p-5">
+                            <div className="flex flex-wrap items-center gap-2">
+                              <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
+                                {test.category === "combined"
+                                  ? "Combined Mock"
+                                  : test.category === "previous_year"
+                                  ? "Previous Year"
+                                  : "Sectional"}
+                              </span>
+                              {test.is_free && (
+                                <span className="inline-flex rounded-full bg-green-50 px-2.5 py-1 text-xs font-medium text-green-700">
+                                  Free
+                                </span>
+                              )}
+                            </div>
+                            <h3 className="mt-3 font-semibold text-slate-900">{test.title}</h3>
+                            <p className="mt-1 text-sm text-slate-500">
+                              {test.total_questions} questions • {test.duration_minutes} minutes
+                            </p>
+                            {bestAttempt && (
+                              <p className="mt-2 text-xs font-medium text-green-700">
+                                Best Score: {bestAttempt.score}%
+                              </p>
+                            )}
+                            <Link
+                              href={`/test/${test.id}`}
+                              className="btn-primary mt-4 w-full"
+                            >
+                              {bestAttempt ? "Retake Test" : "Start Test"}
+                            </Link>
+                          </div>
+                        );
+                      })}
                     </div>
-                    <h3 className="mt-3 font-semibold text-slate-900">{test.title}</h3>
-                    <p className="mt-1 text-sm text-slate-500">
-                      {test.total_questions} questions • {test.duration_minutes} minutes
-                    </p>
-                    {bestAttempt && (
-                      <p className="mt-2 text-xs font-medium text-green-700">
-                        Best Score: {bestAttempt.score}%
-                      </p>
-                    )}
-                    <Link
-                      href={`/test/${test.id}`}
-                      className="btn-primary mt-4 w-full"
-                    >
-                      {bestAttempt ? "Retake Test" : "Start Test"}
-                    </Link>
                   </div>
                 );
               })}

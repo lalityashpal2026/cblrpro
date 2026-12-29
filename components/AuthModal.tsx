@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import { loginOneDevice, claimDeviceSession, OTHER_DEVICE_TITLE, OTHER_DEVICE_HELP } from "@/lib/deviceSession";
 
 export default function AuthModal({
   initialMode,
@@ -15,6 +16,7 @@ export default function AuthModal({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [signupDone, setSignupDone] = useState(false);
+  const [busy, setBusy] = useState(false); // account is logged in on another device
 
   // login fields
   const [loginEmail, setLoginEmail] = useState("");
@@ -25,28 +27,34 @@ export default function AuthModal({
   const [signupEmail, setSignupEmail] = useState("");
   const [signupPass, setSignupPass] = useState("");
 
-  async function handleLogin(e: React.FormEvent) {
-    e.preventDefault();
+  async function doLogin(force: boolean) {
     setError("");
+    setBusy(false);
     setLoading(true);
-    const { error } = await supabase.auth.signInWithPassword({
-      email: loginEmail,
-      password: loginPass,
-    });
+    const result = await loginOneDevice(supabase, loginEmail, loginPass, force);
     setLoading(false);
-    if (error) {
+    if (result === "wrong") {
       setError("Incorrect email or password.");
+      return;
+    }
+    if (result === "busy") {
+      setBusy(true);
       return;
     }
     onClose();
     window.location.href = "/dashboard";
   }
 
+  function handleLogin(e: React.FormEvent) {
+    e.preventDefault();
+    doLogin(false);
+  }
+
   async function handleSignup(e: React.FormEvent) {
     e.preventDefault();
     setError("");
     setLoading(true);
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: signupEmail,
       password: signupPass,
       options: { data: { full_name: signupName } },
@@ -56,6 +64,7 @@ export default function AuthModal({
       setError(error.message);
       return;
     }
+    if (data.session) await claimDeviceSession(supabase);
     setSignupDone(true);
   }
 
@@ -124,8 +133,38 @@ export default function AuthModal({
                     onChange={(e) => setLoginPass(e.target.value)}
                     placeholder="Enter password"
                   />
+                  <div style={{ textAlign: "right", marginTop: 6 }}>
+                    <a href="/forgot-password" style={{ fontSize: "0.85rem", fontWeight: 600, color: "var(--amber-dark, #d97706)" }}>
+                      Forgot password?
+                    </a>
+                  </div>
                 </div>
                 {error && <p style={{ color: "var(--danger)", fontSize: "0.88rem", marginBottom: 10 }}>{error}</p>}
+                {busy && (
+                  <div
+                    style={{
+                      border: "1px solid #fcd34d",
+                      background: "#fffbeb",
+                      color: "#78350f",
+                      borderRadius: 10,
+                      padding: "12px 14px",
+                      fontSize: "0.88rem",
+                      marginBottom: 12,
+                    }}
+                  >
+                    <p style={{ fontWeight: 700 }}>{OTHER_DEVICE_TITLE}</p>
+                    <p style={{ marginTop: 4 }}>{OTHER_DEVICE_HELP}</p>
+                    <button
+                      type="button"
+                      disabled={loading}
+                      onClick={() => doLogin(true)}
+                      className="lp-btn lp-btn-block"
+                      style={{ marginTop: 10, border: "1.5px solid #1e3a5f", color: "#1e3a5f", background: "#fff" }}
+                    >
+                      {loading ? "Please wait..." : "Log out the other device & login here"}
+                    </button>
+                  </div>
+                )}
                 <button type="submit" disabled={loading} className="lp-btn lp-btn-primary lp-btn-block">
                   {loading ? "Logging In..." : "Login to Dashboard"}
                 </button>

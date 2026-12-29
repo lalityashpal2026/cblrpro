@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { claimDeviceSession } from "@/lib/deviceSession";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -23,13 +24,14 @@ export default function SignupPage() {
     setError("");
     setLoading(true);
 
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
         data: { full_name: fullName, phone },
       },
     });
+    if (!error && data.session) await claimDeviceSession(supabase);
 
     setLoading(false);
     if (error) {

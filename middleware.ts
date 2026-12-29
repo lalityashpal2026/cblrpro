@@ -35,6 +35,9 @@ export async function middleware(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.searchParams.set("redirect", request.nextUrl.pathname);
+    // had a login cookie but it is no longer valid -> signed out (e.g. logged in on another device)
+    const hadLogin = request.cookies.getAll().some((c) => /^sb-.+-auth-token/.test(c.name));
+    if (hadLogin) url.searchParams.set("reason", "other_device");
     return NextResponse.redirect(url);
   }
 

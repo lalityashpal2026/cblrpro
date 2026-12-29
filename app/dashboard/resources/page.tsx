@@ -66,6 +66,13 @@ export default async function StudentResourcesPage() {
             </p>
           )}
         </div>
+
+        <p className="mt-8 text-sm text-slate-500">
+          Looking for exam notifications and circulars?{" "}
+          <Link href="/resources" className="font-medium text-brand-600 hover:underline">
+            Open the public Resource page →
+          </Link>
+        </p>
       </main>
       <Footer />
     </>

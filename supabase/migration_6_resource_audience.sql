@@ -16,6 +16,8 @@ alter table public.resources
 -- visitors who are not logged in.
 drop policy if exists "Anyone can view published resources" on public.resources;
 
+drop policy if exists "View published resources by audience" on public.resources;
+
 create policy "View published resources by audience"
   on public.resources for select
   using (

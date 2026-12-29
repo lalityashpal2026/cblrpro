@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { createClient } from "@/lib/supabase/server";
 import { getPlan } from "@/lib/plans";
+import { parsePositiveInt } from "@/lib/pricing";
 
 // Verifies the payment signature Razorpay sends back after checkout,
 // then marks the subscription active and sets the plan's expiry (6 or 3 months).
@@ -43,7 +44,7 @@ export async function POST(request: Request) {
     .eq("key", `${plan.examType}_duration_months`)
     .maybeSingle();
 
-  const durationMonths = Number(durationSetting?.value || plan.durationMonths);
+  const durationMonths = parsePositiveInt(durationSetting?.value, plan.durationMonths);
 
   const startsAt = new Date();
   const expiresAt = new Date();

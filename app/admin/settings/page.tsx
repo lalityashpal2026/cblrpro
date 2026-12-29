@@ -30,21 +30,28 @@ export default function AdminSettingsPage() {
       body: JSON.stringify(settings),
     });
     setSaving(false);
-    setMessage(res.ok ? "✅ Settings saved!" : "❌ Something went wrong");
+    if (res.ok) {
+      const d = await res.json().catch(() => ({}));
+      if (d.settings) setSettings((prev) => ({ ...prev, ...d.settings }));
+      setMessage("✅ Settings saved! The website now shows the new fees.");
+    } else {
+      const d = await res.json().catch(() => ({}));
+      setMessage(`❌ ${d.error || "Something went wrong"}`);
+    }
   }
 
   if (loading) return <p className="text-slate-500">Loading...</p>;
 
-  const fields = [
+  const fields: { key: string; label: string; numeric?: boolean }[] = [
     { key: "site_name", label: "Website / Academy Name" },
     { key: "exam_name", label: "Exam Name" },
-    { key: "fcard_price", label: "F-Card Pro Batch Price (₹)" },
-    { key: "fcard_duration_months", label: "F-Card Pro Batch Validity (months)" },
-    { key: "gcard_price", label: "G-Card Fast-Track Price (₹)" },
-    { key: "gcard_duration_months", label: "G-Card Fast-Track Validity (months)" },
+    { key: "fcard_price", label: "F-Card Pro Batch Price (₹)", numeric: true },
+    { key: "fcard_duration_months", label: "F-Card Pro Batch Validity (months)", numeric: true },
+    { key: "gcard_price", label: "G-Card Fast-Track Price (₹)", numeric: true },
+    { key: "gcard_duration_months", label: "G-Card Fast-Track Validity (months)", numeric: true },
     { key: "contact_email", label: "Contact Email (form submissions arrive here)" },
-    { key: "contact_phone", label: "Contact Phone (shown on the website)" },
-    { key: "office_address", label: "Offline Centre Address (used to build the Google Map)" },
+    { key: "contact_phone", label: "Contact Mobile Number (shown on the Contact page)" },
+    { key: "office_address", label: "Address (shown on the Contact page, used to build the Google Map)" },
     { key: "social_instagram", label: "Instagram Link" },
     { key: "social_telegram", label: "Telegram Link" },
     { key: "social_youtube", label: "YouTube Link" },
@@ -63,6 +70,8 @@ export default function AdminSettingsPage() {
             <label className="label-field">{f.label}</label>
             <input
               type="text"
+              inputMode={f.numeric ? "numeric" : undefined}
+              placeholder={f.numeric ? "Only a number, e.g. 499" : undefined}
               className="input-field"
               value={settings[f.key] || ""}
               onChange={(e) => update(f.key, e.target.value)}

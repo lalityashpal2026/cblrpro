@@ -1,32 +1,32 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
+import ContactSection from "@/components/ContactSection";
+import { createClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Contact Us",
   description:
-    "Contact Aspire Academy for the CBLR exam (Customs Broker Licence Regulations) test series — phone, email, and office address.",
+    "Contact Aspire Academy for the CBLR exam (Customs Broker Licence Regulations) test series — book a free counselling call, phone, email, and office address.",
 };
 
-export default function ContactPage() {
+// Phone, email and address are edited in Admin -> Settings, so always read the latest values.
+export const dynamic = "force-dynamic";
+
+export default async function ContactPage() {
+  const supabase = createClient();
+  const { data } = await supabase.from("site_settings").select("key, value");
+  const settings: Record<string, string> = {};
+  (data || []).forEach((row) => (settings[row.key] = row.value));
+
   return (
     <>
       <Navbar />
-      <PageHero tag="Contact" title="Contact" accent="Us">
-        Have a question about the CBLR exam, our plans or your account? Write to us and we will get back to you.
-      </PageHero>
-      <main className="container-page py-12">
-        <div className="mx-auto max-w-3xl">
-          <div className="card border-l-4 border-l-brand-500 p-6">
-            <p className="text-xs font-bold uppercase tracking-wide text-brand-600">Email</p>
-            <p className="mt-2 text-slate-600">For any question or help, write to us:</p>
-            <a href="mailto:info@cblrexam.com" className="mt-3 inline-block text-lg font-semibold text-navy-900 hover:text-brand-600">
-              info@cblrexam.com
-            </a>
-          </div>
-        </div>
-      </main>
+      <h1 className="sr-only">Contact Aspire Academy</h1>
+      {/* Same section as on the home page; .cblr-landing gives it the home page's base styles */}
+      <div className="cblr-landing">
+        <ContactSection settings={settings} />
+      </div>
       <Footer />
     </>
   );

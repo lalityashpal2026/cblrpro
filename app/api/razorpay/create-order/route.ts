@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
 import { createClient } from "@/lib/supabase/server";
 import { getPlan } from "@/lib/plans";
+import { parsePositiveInt } from "@/lib/pricing";
 
 // Creates a Razorpay order for one of the two plans (F-Card Pro / G-Card Fast-Track).
 // Called from the client right before opening the Razorpay checkout popup.
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     .in("key", [`${plan.examType}_price`]);
 
   const settingPrice = settingsRows?.find((r) => r.key === `${plan.examType}_price`)?.value;
-  const amountRupees = Number(settingPrice || plan.price);
+  const amountRupees = parsePositiveInt(settingPrice, plan.price);
 
   const razorpay = new Razorpay({
     key_id: process.env.RAZORPAY_KEY_ID!,

@@ -96,6 +96,15 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        {/* password-reset email links that land on any other page are sent on to /reset-password */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'if(/type=recovery/.test(location.hash)&&location.pathname!=="/reset-password")location.replace("/reset-password"+location.hash)',
+          }}
+        />
+      </head>
       <body>
         <DeviceGuard />
         {children}

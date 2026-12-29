@@ -250,6 +250,7 @@ export default function HomePage() {
             ) : (
               <Link href="/resources" onClick={() => setMenuOpen(false)}>Resource</Link>
             )}
+            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
           </nav>
           {user ? (
             <div className="lp-nav-user">

@@ -22,10 +22,10 @@
 /* Navbar */
 .lp-navbar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
 .lp-nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
-.lp-brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; color: var(--navy); }
+.lp-brand { display: flex; align-items: center; gap: 10px; font-size: 1.2rem; color: var(--navy); white-space: nowrap; }
 .lp-logo-mark { display: block; flex-shrink: 0; }
 .lp-footer-brand { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--white); }
-.lp-nav-links { display: flex; gap: 20px; font-size: 0.95rem; font-weight: 500; color: var(--muted); }
+.lp-nav-links { display: flex; gap: 16px; font-size: 0.95rem; font-weight: 500; color: var(--muted); white-space: nowrap; }
 .lp-nav-links a:hover { color: var(--navy); }
 .lp-nav-actions, .lp-nav-user { display: flex; align-items: center; gap: 10px; }
 .lp-user-greeting { font-size: 0.9rem; font-weight: 600; color: var(--navy); }
@@ -33,7 +33,7 @@
 .lp-hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
 
 /* Buttons */
-.lp-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: 0.2s; font-size: 0.95rem; }
+.lp-btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: 0.2s; font-size: 0.95rem; }
 .lp-btn-sm { padding: 7px 14px; font-size: 0.85rem; }
 .lp-btn-lg { padding: 13px 26px; font-size: 1rem; }
 .lp-btn-block { width: 100%; }
@@ -168,9 +168,16 @@ a.lp-contact-row:hover { color: var(--amber); }
 .lp-social-links a:hover { color: var(--amber-dark); text-decoration: underline; }
 .lp-map-wrap { max-width: 980px; margin: 28px auto 0; }
 
-@media (max-width: 820px) {
-  .lp-hero-grid, .lp-simulator-box, .lp-form-row, .lp-contact-grid { grid-template-columns: 1fr; }
+@media (max-width: 1200px) {
+  .lp-user-greeting { display: none; }
+}
+
+@media (max-width: 1100px) {
   .lp-nav-links { display: none; position: absolute; top: 68px; left: 0; right: 0; background: var(--white); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); }
   .lp-nav-links.lp-open { display: flex; }
   .lp-hamburger { display: block; }
+}
+
+@media (max-width: 820px) {
+  .lp-hero-grid, .lp-simulator-box, .lp-form-row, .lp-contact-grid { grid-template-columns: 1fr; }
 }

@@ -39,21 +39,21 @@ export default function Navbar() {
     window.location.href = "/";
   }
 
-  const linkClass = "text-[0.95rem] font-medium text-slate-500 transition hover:text-navy-900";
+  const linkClass = "whitespace-nowrap text-[0.95rem] font-medium text-slate-500 transition hover:text-navy-900";
   const mobileLinkClass = "py-1.5 text-[0.95rem] font-medium text-slate-600 hover:text-navy-900";
   const close = () => setMenuOpen(false);
 
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="container-page flex h-[68px] items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 text-[1.2rem] text-navy-900">
+        <Link href="/" className="flex items-center gap-2.5 whitespace-nowrap text-[1.2rem] text-navy-900">
           <BrandLogo size={40} />
           <span>
             Aspire <strong className="font-bold">Academy</strong>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-5 md:flex">
+        <nav className="hidden items-center gap-4 min-[1101px]:flex">
           <Link href="/#exam-snapshot" className={linkClass}>2027 Exam</Link>
           <Link href="/syllabus" className={linkClass}>Syllabus</Link>
           <Link href="/#eligibility" className={linkClass}>Eligibility</Link>
@@ -64,9 +64,10 @@ export default function Navbar() {
           ) : (
             <Link href="/resources" className={linkClass}>Resource</Link>
           )}
+          <Link href="/contact" className={linkClass}>Contact</Link>
         </nav>
 
-        <div className="hidden items-center gap-2.5 md:flex">
+        <div className="hidden items-center gap-2.5 min-[1101px]:flex">
           {user ? (
             <>
               <Link href={isAdmin ? "/admin" : "/dashboard"} className="btn-secondary btn-sm">
@@ -83,7 +84,7 @@ export default function Navbar() {
         </div>
 
         <button
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 text-navy-900 md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 text-navy-900 min-[1101px]:hidden"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Menu"
         >
@@ -98,7 +99,7 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-5 pb-4 pt-2 md:hidden">
+        <div className="border-t border-slate-200 bg-white px-5 pb-4 pt-2 min-[1101px]:hidden">
           <div className="flex flex-col gap-2">
             <Link href="/#exam-snapshot" onClick={close} className={mobileLinkClass}>2027 Exam</Link>
             <Link href="/syllabus" onClick={close} className={mobileLinkClass}>Syllabus</Link>
@@ -110,6 +111,7 @@ export default function Navbar() {
             ) : (
               <Link href="/resources" onClick={close} className={mobileLinkClass}>Resource</Link>
             )}
+            <Link href="/contact" onClick={close} className={mobileLinkClass}>Contact</Link>
             <div className="mt-2 flex gap-3">
               {user ? (
                 <>

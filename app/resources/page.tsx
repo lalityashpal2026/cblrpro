@@ -1,6 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -10,23 +10,30 @@ export const metadata: Metadata = {
   alternates: { canonical: "/resources" },
 };
 
+// Always read the latest documents on every visit (never a build-time or cached copy).
+export const dynamic = "force-dynamic";
+
 export default async function ResourcesPage() {
-  const supabase = createClient();
-  const { data: publicRows, error } = await supabase
+  // This page is public (no login), so the documents are read on the server with the
+  // service-role client and an explicit filter. That way it never depends on row-level
+  // security for visitors who are not logged in. Only published, public-audience rows are
+  // selected - student-only documents can never show up here.
+  const admin = createAdminClient();
+  const { data: publicRows, error } = await admin
     .from("resources")
-    .select("*")
+    .select("id, title, description, file_url, created_at")
     .eq("is_published", true)
-    .eq("audience", "public") // student-only documents never appear on the public page
+    .eq("audience", "public")
     .order("display_order", { ascending: true })
     .order("created_at", { ascending: false });
 
-  // Safety net: until migration 6 has been run in Supabase the "audience" column does not exist
-  // and the query above fails. Every document is public at that point, so show them all.
+  // Safety net: if the "audience" column is missing (migration 6 not run yet), every document
+  // is public, so show them all.
   let resources = publicRows;
   if (error) {
-    const fallback = await supabase
+    const fallback = await admin
       .from("resources")
-      .select("*")
+      .select("id, title, description, file_url, created_at")
       .eq("is_published", true)
       .order("display_order", { ascending: true })
       .order("created_at", { ascending: false });

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import PasswordInput from "@/components/PasswordInput";
 import { loginOneDevice, claimDeviceSession, OTHER_DEVICE_TITLE, OTHER_DEVICE_HELP } from "@/lib/deviceSession";
 
 export default function AuthModal({
@@ -126,8 +127,7 @@ export default function AuthModal({
                 </div>
                 <div className="lp-form-group">
                   <label>Password</label>
-                  <input
-                    type="password"
+                  <PasswordInput
                     required
                     value={loginPass}
                     onChange={(e) => setLoginPass(e.target.value)}
@@ -194,8 +194,7 @@ export default function AuthModal({
                 </div>
                 <div className="lp-form-group">
                   <label>Create Password</label>
-                  <input
-                    type="password"
+                  <PasswordInput
                     required
                     minLength={6}
                     value={signupPass}

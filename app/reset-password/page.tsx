@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createRecoveryClient } from "@/lib/supabase/recovery";
+import PasswordInput from "@/components/PasswordInput";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -50,9 +51,9 @@ export default function ResetPasswordPage() {
           )}
           {state === "ready" && (
             <form onSubmit={submit} className="mt-4 space-y-4">
-              <input type="password" required minLength={6} className="input-field" value={password}
+              <PasswordInput required minLength={6} className="input-field" value={password}
                 onChange={(e) => setPassword(e.target.value)} placeholder="New password (min. 6 characters)" />
-              <input type="password" required minLength={6} className="input-field" value={confirm}
+              <PasswordInput required minLength={6} className="input-field" value={confirm}
                 onChange={(e) => setConfirm(e.target.value)} placeholder="Confirm new password" />
               {error && <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
               <button type="submit" disabled={loading} className="btn-primary w-full">

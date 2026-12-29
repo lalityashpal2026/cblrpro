@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { loginOneDevice, OTHER_DEVICE_TITLE, OTHER_DEVICE_HELP, SESSION_ENDED_NOTICE } from "@/lib/deviceSession";
+import PasswordInput from "@/components/PasswordInput";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -74,8 +75,7 @@ function LoginForm() {
           </div>
           <div>
             <label className="label-field">Password</label>
-            <input
-              type="password"
+            <PasswordInput
               required
               className="input-field"
               value={password}

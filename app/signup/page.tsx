@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { claimDeviceSession } from "@/lib/deviceSession";
+import PasswordInput from "@/components/PasswordInput";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -106,8 +107,7 @@ export default function SignupPage() {
             </div>
             <div>
               <label className="label-field">Password</label>
-              <input
-                type="password"
+              <PasswordInput
                 required
                 minLength={6}
                 className="input-field"

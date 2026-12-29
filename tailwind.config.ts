@@ -8,17 +8,23 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        // Brand = the amber/orange used on the home page. Navy = the dark heading / hero / footer colour.
         brand: {
-          50: "#eef4ff",
-          100: "#d9e6ff",
-          200: "#b3cdff",
-          300: "#80acff",
-          400: "#4d82ff",
-          500: "#2457f5",
-          600: "#1a40d1",
-          700: "#1832a8",
-          800: "#17297f",
-          900: "#152561",
+          50: "#fffbeb",
+          100: "#fef3c7",
+          200: "#fde68a",
+          300: "#fcd34d",
+          400: "#fbbf24",
+          500: "#f59e0b",
+          600: "#d97706",
+          700: "#b45309",
+          800: "#92400e",
+          900: "#78350f",
+        },
+        navy: {
+          700: "#1e3a5f",
+          800: "#1e293b",
+          900: "#0f172a",
         },
         accent: {
           500: "#f59e0b",
@@ -26,7 +32,7 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "system-ui", "sans-serif"],
+        sans: ["system-ui", "-apple-system", "BlinkMacSystemFont", "\"Segoe UI\"", "Roboto", "sans-serif"],
       },
     },
   },

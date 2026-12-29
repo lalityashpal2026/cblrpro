@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Navbar() {
   const [user, setUser] = useState<User | null>(null);
@@ -33,64 +34,56 @@ export default function Navbar() {
     return () => listener.subscription.unsubscribe();
   }, [supabase]);
 
+  async function handleLogout() {
+    await supabase.auth.signOut();
+    window.location.href = "/";
+  }
+
+  const linkClass = "text-[0.95rem] font-medium text-slate-500 transition hover:text-navy-900";
+  const mobileLinkClass = "py-1.5 text-[0.95rem] font-medium text-slate-600 hover:text-navy-900";
+  const close = () => setMenuOpen(false);
+
   return (
-    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/90 backdrop-blur">
-      <div className="container-page flex h-16 items-center justify-between">
-        <Link href="/" className="flex items-center gap-2">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white font-bold">
-            A
-          </div>
-          <span className="text-lg font-bold text-slate-900">
-            Aspire Academy
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div className="container-page flex h-[68px] items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-2.5 text-[1.2rem] text-navy-900">
+          <BrandLogo size={40} />
+          <span>
+            Aspire <strong className="font-bold">Academy</strong>
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          <Link href="/" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-            Home
-          </Link>
-          <Link href="/#pricing" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-            Plans
-          </Link>
-          <Link href="/syllabus" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-            Syllabus
-          </Link>
+        <nav className="hidden items-center gap-5 md:flex">
+          <Link href="/#exam-snapshot" className={linkClass}>2027 Exam</Link>
+          <Link href="/syllabus" className={linkClass}>Syllabus</Link>
+          <Link href="/#eligibility" className={linkClass}>Eligibility</Link>
+          <Link href="/#pricing" className={linkClass}>Plans</Link>
+          <Link href="/about" className={linkClass}>About</Link>
           {user ? (
-            <Link href="/dashboard/resources" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-              Resources
-            </Link>
+            <Link href="/dashboard/resources" className={linkClass}>Resources</Link>
           ) : (
-            <Link href="/resources" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-              Resource
-            </Link>
+            <Link href="/resources" className={linkClass}>Resource</Link>
           )}
-          <Link href="/about" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-            About
-          </Link>
-          <Link href="/contact" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-            Contact
-          </Link>
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
+        <div className="hidden items-center gap-2.5 md:flex">
           {user ? (
-            <Link href={isAdmin ? "/admin" : "/dashboard"} className="btn-primary">
-              {isAdmin ? "Admin Dashboard" : "Dashboard"}
-            </Link>
+            <>
+              <Link href={isAdmin ? "/admin" : "/dashboard"} className="btn-secondary btn-sm">
+                {isAdmin ? "Admin Dashboard" : "Dashboard"}
+              </Link>
+              <button onClick={handleLogout} className="btn-secondary btn-sm">Logout</button>
+            </>
           ) : (
             <>
-              <Link href="/login" className="btn-secondary">
-                Login
-              </Link>
-              <Link href="/signup" className="btn-primary">
-                Sign Up
-              </Link>
+              <Link href="/login" className="btn-secondary btn-sm">Login</Link>
+              <Link href="/signup" className="btn-primary btn-sm">Sign Up</Link>
             </>
           )}
         </div>
 
         <button
-          className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 md:hidden"
+          className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 text-navy-900 md:hidden"
           onClick={() => setMenuOpen((v) => !v)}
           aria-label="Menu"
         >
@@ -105,27 +98,30 @@ export default function Navbar() {
       </div>
 
       {menuOpen && (
-        <div className="border-t border-slate-200 bg-white px-4 pb-4 pt-2 md:hidden">
-          <div className="flex flex-col gap-3">
-            <Link href="/" className="py-1 text-sm font-medium text-slate-700">Home</Link>
-            <Link href="/#pricing" className="py-1 text-sm font-medium text-slate-700">Plans</Link>
-            <Link href="/syllabus" className="py-1 text-sm font-medium text-slate-700">Syllabus</Link>
+        <div className="border-t border-slate-200 bg-white px-5 pb-4 pt-2 md:hidden">
+          <div className="flex flex-col gap-2">
+            <Link href="/#exam-snapshot" onClick={close} className={mobileLinkClass}>2027 Exam</Link>
+            <Link href="/syllabus" onClick={close} className={mobileLinkClass}>Syllabus</Link>
+            <Link href="/#eligibility" onClick={close} className={mobileLinkClass}>Eligibility</Link>
+            <Link href="/#pricing" onClick={close} className={mobileLinkClass}>Plans</Link>
+            <Link href="/about" onClick={close} className={mobileLinkClass}>About</Link>
             {user ? (
-              <Link href="/dashboard/resources" className="py-1 text-sm font-medium text-slate-700">Resources</Link>
+              <Link href="/dashboard/resources" onClick={close} className={mobileLinkClass}>Resources</Link>
             ) : (
-              <Link href="/resources" className="py-1 text-sm font-medium text-slate-700">Resource</Link>
+              <Link href="/resources" onClick={close} className={mobileLinkClass}>Resource</Link>
             )}
-            <Link href="/about" className="py-1 text-sm font-medium text-slate-700">About</Link>
-            <Link href="/contact" className="py-1 text-sm font-medium text-slate-700">Contact</Link>
             <div className="mt-2 flex gap-3">
               {user ? (
-                <Link href={isAdmin ? "/admin" : "/dashboard"} className="btn-primary w-full">
-                  {isAdmin ? "Admin Dashboard" : "Dashboard"}
-                </Link>
+                <>
+                  <Link href={isAdmin ? "/admin" : "/dashboard"} className="btn-secondary btn-sm w-full">
+                    {isAdmin ? "Admin Dashboard" : "Dashboard"}
+                  </Link>
+                  <button onClick={handleLogout} className="btn-secondary btn-sm w-full">Logout</button>
+                </>
               ) : (
                 <>
-                  <Link href="/login" className="btn-secondary w-full">Login</Link>
-                  <Link href="/signup" className="btn-primary w-full">Sign Up</Link>
+                  <Link href="/login" className="btn-secondary btn-sm w-full">Login</Link>
+                  <Link href="/signup" className="btn-primary btn-sm w-full">Sign Up</Link>
                 </>
               )}
             </div>

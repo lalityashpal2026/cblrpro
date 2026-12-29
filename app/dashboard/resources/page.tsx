@@ -29,9 +29,9 @@ export default async function StudentResourcesPage() {
           ← Back to Dashboard
         </Link>
 
-        <div className="mt-4 overflow-hidden rounded-2xl bg-gradient-to-r from-purple-600 to-brand-600 p-6 text-white shadow-md">
-          <h1 className="text-2xl font-bold">📚 Resources</h1>
-          <p className="mt-1 text-sm text-white/85">
+        <div className="mt-4 overflow-hidden rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 p-6 text-white shadow-md">
+          <h1 className="text-2xl font-bold">📚 <span className="text-brand-500">Resources</span></h1>
+          <p className="mt-1 text-sm text-slate-300">
             Study material, notes and documents shared by Aspire Academy for enrolled students.
           </p>
         </div>
@@ -43,7 +43,7 @@ export default async function StudentResourcesPage() {
               href={r.file_url || undefined}
               target="_blank"
               rel="noreferrer"
-              className="card flex items-start justify-between gap-4 border-l-4 border-l-purple-500 p-5 transition hover:border-brand-300 hover:shadow-md"
+              className="card flex items-start justify-between gap-4 border-l-4 border-l-brand-500 p-5 transition hover:border-brand-300 hover:shadow-md"
             >
               <div>
                 <h2 className="font-semibold text-slate-900">{r.title}</h2>

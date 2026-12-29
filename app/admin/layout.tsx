@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import LogoutButton from "@/components/LogoutButton";
@@ -33,9 +34,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <header className="border-b border-slate-200 bg-white">
         <div className="container-page flex h-16 items-center justify-between">
           <Link href="/admin" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-600 text-white font-bold">
-              A
-            </div>
+            <BrandLogo size={36} />
             <span className="text-lg font-bold text-slate-900">Admin Dashboard</span>
           </Link>
           <nav className="hidden items-center gap-6 md:flex">

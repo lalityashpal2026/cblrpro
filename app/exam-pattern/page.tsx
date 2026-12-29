@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -42,19 +43,17 @@ export default function ExamPatternPage() {
   return (
     <>
       <Navbar />
-      <main className="container-page py-12">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="text-3xl font-bold text-slate-900">CBLR Exam Pattern 2027</h1>
-          <p className="mt-3 text-slate-600 leading-relaxed">
-            How the CBLR (Customs Broker Licensing) exam is structured — the written and oral
+      <PageHero tag="Exam Pattern" title="CBLR Exam" accent="Pattern 2027">
+        How the CBLR (Customs Broker Licensing) exam is structured — the written and oral
             stages, the marking scheme, qualifying marks, and the broad topic split you should
             plan your preparation around.
-          </p>
-
+      </PageHero>
+      <main className="container-page pb-12 pt-4">
+        <div className="mx-auto max-w-3xl">
           <div className="mt-8 space-y-6">
             {STAGES.map((stage) => (
               <div key={stage.title} className="card p-6">
-                <h2 className="text-lg font-bold text-slate-900">{stage.title}</h2>
+                <h2 className="text-lg font-bold border-l-4 border-brand-500 pl-3 text-navy-900">{stage.title}</h2>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700">
                   {stage.points.map((p, i) => (
                     <li key={i}>{p}</li>
@@ -65,7 +64,7 @@ export default function ExamPatternPage() {
           </div>
 
           <div className="card mt-10 overflow-hidden p-0">
-            <h2 className="p-6 pb-0 text-lg font-semibold text-slate-900">
+            <h2 className="mx-6 mt-6 border-l-4 border-brand-500 pl-3 text-lg font-semibold text-navy-900">
               Topics to Prepare, By Area
             </h2>
             <table className="mt-4 w-full text-sm">
@@ -93,15 +92,15 @@ export default function ExamPatternPage() {
             closer to your exam.
           </p>
 
-          <div className="card mt-8 flex flex-col gap-4 bg-brand-50 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-semibold text-slate-900">Practice the real exam pattern</h3>
-              <p className="mt-1 text-sm text-slate-600">
+              <h3 className="text-lg font-bold text-white">Practice the real exam pattern</h3>
+              <p className="mt-1 text-sm text-slate-300">
                 Our mock tests follow the same +3/-1 marking scheme as the real CBLR exam.
               </p>
             </div>
             <div className="flex gap-3">
-              <Link href="/eligibility" className="btn-secondary whitespace-nowrap">
+              <Link href="/eligibility" className="btn-light whitespace-nowrap">
                 Check Eligibility
               </Link>
               <Link href="/#pricing" className="btn-primary whitespace-nowrap">

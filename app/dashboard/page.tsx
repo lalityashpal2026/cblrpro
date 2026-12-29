@@ -144,11 +144,11 @@ export default async function DashboardPage() {
         <div className="mt-8">
           <Link
             href="/dashboard/resources"
-            className="card flex flex-col gap-1 border-l-4 border-l-purple-500 p-6 transition hover:border-brand-300 hover:shadow-md"
+            className="card flex flex-col gap-1 border-l-4 border-l-brand-500 p-6 transition hover:border-brand-300 hover:shadow-md"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-base font-semibold text-slate-900">📚 Resources</h3>
-              <span className="inline-flex rounded-full bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-700">
+              <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
                 {studentResourceCount ?? 0}
               </span>
             </div>

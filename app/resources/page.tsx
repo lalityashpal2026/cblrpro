@@ -1,5 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import { createAdminClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
 
@@ -43,25 +44,23 @@ export default async function ResourcesPage() {
   return (
     <>
       <Navbar />
+      <PageHero tag="Resource" title="Resource &" accent="Notifications">
+        Exam notifications, circulars, and important documents for CBLR / Customs Broker
+        exam students — updated from time to time by Aspire Academy.
+      </PageHero>
       <main className="container-page py-12">
         <div className="mx-auto max-w-3xl">
-          <h1 className="text-3xl font-bold text-slate-900">Resource &amp; Notifications</h1>
-          <p className="mt-3 text-slate-600 leading-relaxed">
-            Exam notifications, circulars, and important documents for CBLR / Customs Broker
-            exam students — updated from time to time by Aspire Academy.
-          </p>
-
-          <div className="mt-8 space-y-4">
+          <div className="space-y-4">
             {resources?.map((r: any) => (
               <a
                 key={r.id}
                 href={r.file_url}
                 target="_blank"
                 rel="noreferrer"
-                className="card flex items-start justify-between gap-4 p-5 transition hover:border-brand-300"
+                className="card flex items-start justify-between gap-4 border-l-4 border-l-brand-500 p-5 transition hover:border-brand-300 hover:shadow-md"
               >
                 <div>
-                  <h2 className="font-semibold text-slate-900">{r.title}</h2>
+                  <h2 className="font-semibold text-navy-900">{r.title}</h2>
                   {r.description && (
                     <p className="mt-1 text-sm text-slate-600">{r.description}</p>
                   )}

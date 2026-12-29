@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -51,22 +52,20 @@ export default function EligibilityPage() {
   return (
     <>
       <Navbar />
-      <main className="container-page py-12">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="text-3xl font-bold text-slate-900">CBLR Exam Eligibility 2027</h1>
-          <p className="mt-3 text-slate-600 leading-relaxed">
-            Who can apply for the CBLR (Customs Brokers Licensing Regulations) exam, under
+      <PageHero tag="Eligibility" title="CBLR Exam" accent="Eligibility 2027">
+        Who can apply for the CBLR (Customs Brokers Licensing Regulations) exam, under
             Regulation 5/6 of CBLR, 2018 — the age limit, qualification routes, and the
             G-Card experience path, so you know exactly where you stand before you apply.
-          </p>
-
+      </PageHero>
+      <main className="container-page pb-12 pt-4">
+        <div className="mx-auto max-w-3xl">
           <div className="mt-8 space-y-6">
             {ROUTES.map((route) => (
               <div key={route.title} className="card p-6">
                 <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
                   {route.tag}
                 </span>
-                <h2 className="mt-2 text-lg font-bold text-slate-900">{route.title}</h2>
+                <h2 className="mt-2 text-lg font-bold border-l-4 border-brand-500 pl-3 text-navy-900">{route.title}</h2>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700">
                   {route.points.map((p, i) => (
                     <li key={i}>{p}</li>
@@ -77,7 +76,7 @@ export default function EligibilityPage() {
           </div>
 
           <div className="card mt-10 p-6">
-            <h2 className="text-lg font-semibold text-slate-900">How to Apply — Step by Step</h2>
+            <h2 className="text-lg font-semibold border-l-4 border-brand-500 pl-3 text-navy-900">How to Apply — Step by Step</h2>
             <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm text-slate-700">
               {STEPS.map((step, i) => (
                 <li key={i}>{step}</li>
@@ -91,15 +90,15 @@ export default function EligibilityPage() {
             official CBLR, 2018 notification before applying.
           </p>
 
-          <div className="card mt-8 flex flex-col gap-4 bg-brand-50 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-8 flex flex-col gap-4 rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-semibold text-slate-900">Eligible? Start preparing today</h3>
-              <p className="mt-1 text-sm text-slate-600">
+              <h3 className="text-lg font-bold text-white">Eligible? Start preparing today</h3>
+              <p className="mt-1 text-sm text-slate-300">
                 See the full exam syllabus or jump straight to our F-Card &amp; G-Card test series.
               </p>
             </div>
             <div className="flex gap-3">
-              <Link href="/syllabus" className="btn-secondary whitespace-nowrap">
+              <Link href="/syllabus" className="btn-light whitespace-nowrap">
                 View Syllabus
               </Link>
               <Link href="/#pricing" className="btn-primary whitespace-nowrap">

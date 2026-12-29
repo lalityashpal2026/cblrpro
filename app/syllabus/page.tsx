@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -91,18 +92,16 @@ export default function SyllabusPage() {
   return (
     <>
       <Navbar />
-      <main className="container-page py-12">
-        <div className="mx-auto max-w-3xl">
-          <h1 className="text-3xl font-bold text-slate-900">CBLR Exam Syllabus 2027</h1>
-          <p className="mt-3 text-slate-600 leading-relaxed">
-            A section-by-section syllabus for the CBLR (Customs Brokers Licensing Regulations)
+      <PageHero tag="CBLR Syllabus" title="CBLR Exam" accent="Syllabus 2027">
+        A section-by-section syllabus for the CBLR (Customs Brokers Licensing Regulations)
             exam — covering the Customs Act 1962, Customs Tariff Act &amp; Valuation Rules,
             ICEGATE/EDI procedure, CBLR 2018 obligations, and the allied acts examined under
             Regulation 6. Use this as your preparation checklist for the F-Card and G-Card exams.
-          </p>
-
+      </PageHero>
+      <main className="container-page pb-12 pt-4">
+        <div className="mx-auto max-w-3xl">
           <div className="card mt-8 p-6">
-            <h2 className="text-lg font-semibold text-slate-900">Exam Pattern at a Glance</h2>
+            <h2 className="text-lg font-semibold border-l-4 border-brand-500 pl-3 text-navy-900">Exam Pattern at a Glance</h2>
             <dl className="mt-4 grid gap-4 sm:grid-cols-2">
               {EXAM_PATTERN.map((row) => (
                 <div key={row.label}>
@@ -121,7 +120,7 @@ export default function SyllabusPage() {
                 <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
                   {section.tag}
                 </span>
-                <h2 className="mt-2 text-xl font-bold text-slate-900">{section.title}</h2>
+                <h2 className="mt-2 text-xl font-bold border-l-4 border-brand-500 pl-3 text-navy-900">{section.title}</h2>
                 <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700">
                   {section.points.map((point, i) => (
                     <li key={i}>{point}</li>
@@ -131,10 +130,10 @@ export default function SyllabusPage() {
             ))}
           </div>
 
-          <div className="card mt-10 flex flex-col gap-4 bg-brand-50 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-4 rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-semibold text-slate-900">Practice this syllabus with real mock tests</h3>
-              <p className="mt-1 text-sm text-slate-600">
+              <h3 className="text-lg font-bold text-white">Practice this syllabus with real mock tests</h3>
+              <p className="mt-1 text-sm text-slate-300">
                 Sectional tests mapped to every topic above, plus full-length combined mocks.
               </p>
             </div>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function Footer() {
   const [settings, setSettings] = useState<Record<string, string>>({});
@@ -25,34 +26,34 @@ export default function Footer() {
   const tgLink = settings.social_telegram || "";
   const ytLink = settings.social_youtube || "";
 
+  const linkClass = "text-slate-400 transition hover:text-brand-500";
+
   return (
-    <footer className="border-t border-slate-200 bg-white">
+    <footer className="bg-navy-900 text-[0.9rem] text-slate-400">
       <div className="container-page py-10">
         <div className="grid gap-8 md:grid-cols-3">
           <div>
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white font-bold">
-                A
-              </div>
-              <span className="text-base font-bold text-slate-900">Aspire Academy</span>
+            <div className="flex items-center gap-2 font-bold text-white">
+              <BrandLogo size={28} inverted />
+              <span>Aspire Academy</span>
             </div>
-            <p className="mt-3 text-sm text-slate-500">
+            <p className="mt-3 text-sm text-slate-400">
               CBLR exam ki sabse bharosemand test series — sectional tests, combined mocks aur previous year questions ek hi jagah.
             </p>
             {(igLink || tgLink || ytLink) && (
-              <div className="mt-4 flex gap-4 text-sm font-medium">
+              <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-brand-500">
                 {igLink && (
-                  <a href={igLink} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-brand-600">
+                  <a href={igLink} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600 hover:underline">
                     Instagram
                   </a>
                 )}
                 {tgLink && (
-                  <a href={tgLink} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-brand-600">
+                  <a href={tgLink} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600 hover:underline">
                     Telegram
                   </a>
                 )}
                 {ytLink && (
-                  <a href={ytLink} target="_blank" rel="noopener noreferrer" className="text-slate-500 hover:text-brand-600">
+                  <a href={ytLink} target="_blank" rel="noopener noreferrer" className="hover:text-brand-600 hover:underline">
                     YouTube
                   </a>
                 )}
@@ -61,33 +62,35 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-slate-900">Quick Links</h4>
-            <ul className="mt-3 space-y-2 text-sm text-slate-500">
-              <li><Link href="/#pricing" className="hover:text-brand-600">Plans</Link></li>
-              <li><Link href="/login" className="hover:text-brand-600">Student Login</Link></li>
-              <li><Link href="/about" className="hover:text-brand-600">About Us</Link></li>
-              <li><Link href="/contact" className="hover:text-brand-600">Contact</Link></li>
+            <h4 className="text-sm font-semibold text-white">Quick Links</h4>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="/#pricing" className={linkClass}>Plans</Link></li>
+              <li><Link href="/syllabus" className={linkClass}>Syllabus</Link></li>
+              <li><Link href="/login" className={linkClass}>Student Login</Link></li>
+              <li><Link href="/about" className={linkClass}>About Us</Link></li>
+              <li><Link href="/contact" className={linkClass}>Contact</Link></li>
             </ul>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-slate-900">Contact</h4>
-            <ul className="mt-3 space-y-2 text-sm text-slate-500">
+            <h4 className="text-sm font-semibold text-white">Contact</h4>
+            <ul className="mt-3 space-y-2 text-sm">
               {contactPhone && (
                 <li>
-                  <a href={`tel:${contactPhone}`} className="hover:text-brand-600">{contactPhone}</a>
+                  <a href={`tel:${contactPhone}`} className={linkClass}>{contactPhone}</a>
                 </li>
               )}
               <li>
-                <a href={`mailto:${contactEmail}`} className="hover:text-brand-600">{contactEmail}</a>
+                <a href={`mailto:${contactEmail}`} className={linkClass}>{contactEmail}</a>
               </li>
               <li>cblrexam.com</li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-8 border-t border-slate-100 pt-6 text-center text-xs text-slate-400">
-          © {new Date().getFullYear()} Aspire Academy. All rights reserved.
+        <div className="mt-8 flex flex-wrap justify-between gap-2.5 border-t border-white/10 pt-6 text-sm text-slate-400">
+          <p>© {new Date().getFullYear()} Aspire Academy (cblrexam.com). All rights reserved.</p>
+          <p>Built for CBLR F-Card &amp; G-Card Aspirants</p>
         </div>
       </div>
     </footer>

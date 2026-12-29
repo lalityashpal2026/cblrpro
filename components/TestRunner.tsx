@@ -323,7 +323,7 @@ export default function TestRunner({
                 >
                   <span
                     className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-xs font-bold ${
-                      selected ? "border-brand-600 bg-brand-600 text-white" : "border-slate-300 text-slate-500"
+                      selected ? "border-brand-500 bg-brand-500 text-navy-900" : "border-slate-300 text-slate-500"
                     }`}
                   >
                     {opt}
@@ -402,7 +402,7 @@ export default function TestRunner({
                     onClick={() => setPaletteSection(s)}
                     className={`flex-1 rounded-md px-2 py-1.5 text-xs font-semibold transition ${
                       paletteSection === s
-                        ? "bg-brand-600 text-white"
+                        ? "bg-navy-900 text-white"
                         : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                     }`}
                   >

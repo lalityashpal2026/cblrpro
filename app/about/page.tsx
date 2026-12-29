@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import PageHero from "@/components/PageHero";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -14,22 +15,15 @@ export default function AboutPage() {
   return (
     <>
       <Navbar />
-      <main className="container-page py-12">
+      <PageHero tag="Founder, Aspire Academy" title="Mentorship From Someone" accent="Who&apos;s Done the Job">
+        Aspire Academy was founded to give CBLR F-Card and G-Card aspirants something most
+        exam-prep platforms don&apos;t offer: coaching from a practicing Customs Broker, not a
+        generic test-prep tutor.
+      </PageHero>
+      <main className="container-page pb-12 pt-4">
         <div className="mx-auto max-w-3xl">
-          <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
-            Founder, Aspire Academy
-          </span>
-          <h1 className="mt-3 text-3xl font-bold text-slate-900">
-            Mentorship From Someone Who&apos;s Done the Job
-          </h1>
-          <p className="mt-4 text-slate-600 leading-relaxed">
-            Aspire Academy was founded to give CBLR F-Card and G-Card aspirants something most
-            exam-prep platforms don&apos;t offer: coaching from a practicing Customs Broker, not a
-            generic test-prep tutor.
-          </p>
-
           <div className="card mt-8 p-6">
-            <h2 className="text-lg font-semibold text-slate-900">10+ Years in Customs Broking</h2>
+            <h2 className="text-lg font-semibold border-l-4 border-brand-500 pl-3 text-navy-900">10+ Years in Customs Broking</h2>
             <p className="mt-3 text-sm text-slate-700 leading-relaxed">
               With over ten years of hands-on CHA / customs broking experience — clearing real
               shipments, filing Bills of Entry and Shipping Bills, handling ICEGATE/EDI procedure,
@@ -45,7 +39,7 @@ export default function AboutPage() {
           </div>
 
           <div className="card mt-8 p-6">
-            <h2 className="text-lg font-semibold text-slate-900">Why Aspire Academy</h2>
+            <h2 className="text-lg font-semibold border-l-4 border-brand-500 pl-3 text-navy-900">Why Aspire Academy</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-700">
               <li>Separate, focused coaching for the G-Card and F-Card exams.</li>
               <li>Syllabus and mock tests built around the actual Regulation 6 exam pattern.</li>
@@ -54,10 +48,10 @@ export default function AboutPage() {
             </ul>
           </div>
 
-          <div className="card mt-10 flex flex-col gap-4 bg-brand-50 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-10 flex flex-col gap-4 rounded-xl bg-gradient-to-br from-navy-900 to-navy-700 p-6 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="font-semibold text-slate-900">Have a question before you start?</h3>
-              <p className="mt-1 text-sm text-slate-600">
+              <h3 className="text-lg font-bold text-white">Have a question before you start?</h3>
+              <p className="mt-1 text-sm text-slate-300">
                 Book a free counselling call and get your eligibility and batch questions answered directly.
               </p>
             </div>

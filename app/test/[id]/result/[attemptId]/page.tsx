@@ -119,7 +119,7 @@ function ScoreGauge({
         </defs>
 
         {/* full scale, dimmed */}
-        <path d={arc(R, 180, 360)} fill="none" stroke="url(#gaugeBand)" strokeWidth={BAND} opacity="0.28" />
+        <path d={arc(R, 180, 360)} fill="none" stroke="url(#gaugeBand)" strokeWidth={BAND} opacity="0.3" />
         {/* the part the student has scored, bright */}
         {fillSweep > 0 && (
           <path d={arc(R, 180, 180 + fillSweep)} fill="none" stroke="url(#gaugeBand)" strokeWidth={BAND} />
@@ -135,7 +135,7 @@ function ScoreGauge({
               y1={p1.y}
               x2={p2.x}
               y2={p2.y}
-              stroke={t.major ? "#a1a1aa" : "#52525b"}
+              stroke={t.major ? "#78716c" : "#d6cfc4"}
               strokeWidth={t.major ? 2 : 1.5}
               strokeLinecap="round"
             />
@@ -153,7 +153,7 @@ function ScoreGauge({
               dominantBaseline="central"
               fontSize="13"
               fontWeight="700"
-              fill="#d4d4d8"
+              fill="#57534e"
             >
               {l.value}
             </text>
@@ -164,8 +164,8 @@ function ScoreGauge({
         <g transform={`rotate(${rotate} ${CX} ${CY})`}>
           <polygon
             points={`${CX},${CY - 7} ${CX - needleLen},${CY} ${CX},${CY + 7}`}
-            fill="#f4f4f5"
-            stroke="#18181b"
+            fill="#1e293b"
+            stroke="#ffffff"
             strokeWidth="1"
             strokeLinejoin="round"
           />
@@ -182,14 +182,14 @@ function ScoreGauge({
             keySplines="0.2 0.8 0.2 1"
           />
         </g>
-        <circle cx={CX} cy={CY} r="14" fill="#f4f4f5" stroke="#18181b" strokeWidth="2" />
-        <circle cx={CX} cy={CY} r="5" fill="#18181b" />
+        <circle cx={CX} cy={CY} r="14" fill="#1e293b" stroke="#ffffff" strokeWidth="3" />
+        <circle cx={CX} cy={CY} r="5" fill="#ffffff" />
       </svg>
 
       <div className="-mt-1 text-center">
-        <div className="text-6xl font-extrabold leading-none tracking-tight">{marks}</div>
-        <div className="mt-2 text-base font-semibold text-zinc-300">out of {totalMarks} marks</div>
-        <div className="mt-3 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-zinc-200 ring-1 ring-white/15">
+        <div className="text-6xl font-extrabold leading-none tracking-tight text-slate-900">{marks}</div>
+        <div className="mt-2 text-base font-semibold text-stone-600">out of {totalMarks} marks</div>
+        <div className="mt-3 inline-block rounded-full bg-white/70 px-3 py-1 text-xs font-semibold text-stone-700 ring-1 ring-stone-300">
           {percent}% score
         </div>
       </div>

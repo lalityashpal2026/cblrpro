@@ -4,6 +4,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { createClient } from "@/lib/supabase/server";
 import { PLANS } from "@/lib/plans";
+import { marksFor, totalMarksFor } from "@/lib/marks";
 
 const CATEGORY_LABELS: Record<string, string> = {
   sectional: "Sectional Tests",
@@ -52,15 +53,20 @@ export default async function DashboardCategoryPage({
 
   const { data: attempts } = await supabase
     .from("test_attempts")
-    .select("test_id, score, submitted_at")
+    .select("id, test_id, score, correct_count, total_questions, submitted_at")
     .eq("user_id", user!.id)
     .not("submitted_at", "is", null);
 
   const bestAttemptByTest = new Map<string, any>();
+  const lastAttemptByTest = new Map<string, any>();
   (attempts || []).forEach((a) => {
-    const existing = bestAttemptByTest.get(a.test_id);
-    if (!existing || (a.score ?? 0) > (existing.score ?? 0)) {
+    const best = bestAttemptByTest.get(a.test_id);
+    if (!best || (a.score ?? 0) > (best.score ?? 0)) {
       bestAttemptByTest.set(a.test_id, a);
+    }
+    const last = lastAttemptByTest.get(a.test_id);
+    if (!last || new Date(a.submitted_at).getTime() > new Date(last.submitted_at).getTime()) {
+      lastAttemptByTest.set(a.test_id, a);
     }
   });
 
@@ -92,6 +98,7 @@ export default async function DashboardCategoryPage({
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tests.map((test) => {
               const bestAttempt = bestAttemptByTest.get(test.id);
+              const lastAttempt = lastAttemptByTest.get(test.id);
               return (
                 <div key={test.id} className="card p-5">
                   <div className="flex flex-wrap items-center gap-2">
@@ -108,13 +115,32 @@ export default async function DashboardCategoryPage({
                   <p className="mt-1 text-sm text-slate-500">
                     {test.total_questions} questions • {test.duration_minutes} minutes
                   </p>
-                  {bestAttempt && (
-                    <p className="mt-2 text-xs font-medium text-green-700">
-                      Best Score: {bestAttempt.score}%
-                    </p>
+                  {lastAttempt && (
+                    <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs text-slate-600">
+                      <div className="flex items-center justify-between gap-2">
+                        <span>Previous attempt</span>
+                        <span className="text-sm font-bold text-slate-900">
+                          {marksFor(lastAttempt.correct_count)} / {totalMarksFor(lastAttempt.total_questions || test.total_questions)} marks
+                        </span>
+                      </div>
+                      {bestAttempt && bestAttempt.id !== lastAttempt.id && (
+                        <div className="mt-1 flex items-center justify-between gap-2">
+                          <span>Best attempt</span>
+                          <span className="font-semibold text-green-700">
+                            {marksFor(bestAttempt.correct_count)} / {totalMarksFor(bestAttempt.total_questions || test.total_questions)} marks
+                          </span>
+                        </div>
+                      )}
+                      <Link
+                        href={`/test/${test.id}/result/${lastAttempt.id}`}
+                        className="mt-2 inline-block font-medium text-brand-600 hover:underline"
+                      >
+                        View previous result →
+                      </Link>
+                    </div>
                   )}
                   <Link href={`/test/${test.id}`} className="btn-primary mt-4 w-full">
-                    {bestAttempt ? "Retake Test" : "Start Test"}
+                    {lastAttempt ? "Retake Test" : "Start Test"}
                   </Link>
                 </div>
               );

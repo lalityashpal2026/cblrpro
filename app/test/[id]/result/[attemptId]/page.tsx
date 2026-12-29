@@ -2,10 +2,9 @@ import { redirect } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ResultTabs from "@/components/ResultTabs";
+import { marksFor, totalMarksFor } from "@/lib/marks";
 import { createClient } from "@/lib/supabase/server";
 
-// CBLR paper: 150 questions x 3 marks = 450 marks. No negative marking.
-const MARKS_PER_QUESTION = 3;
 
 type Tone = "correct" | "wrong" | "skipped";
 
@@ -324,8 +323,8 @@ export default async function ResultPage({
   const totalQuestions =
     attempt.total_questions ||
     attempt.correct_count + attempt.wrong_count + attempt.unattempted_count;
-  const marks = attempt.correct_count * MARKS_PER_QUESTION;
-  const totalMarks = totalQuestions * MARKS_PER_QUESTION;
+  const marks = marksFor(attempt.correct_count);
+  const totalMarks = totalMarksFor(totalQuestions);
 
   return (
     <>

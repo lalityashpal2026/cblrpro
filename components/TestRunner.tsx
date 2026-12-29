@@ -24,6 +24,12 @@ function storageKey(testId: string) {
   return `cblr_test_progress_${testId}`;
 }
 
+// Written the moment a submit succeeds. Any saved progress that started before this time belongs
+// to an attempt that is already finished, so it is thrown away instead of being "restored".
+function submittedKey(testId: string) {
+  return `cblr_test_submitted_${testId}`;
+}
+
 type SavedProgress = {
   answers: Record<string, "A" | "B" | "C" | "D">;
   currentIndex: number;
@@ -45,16 +51,25 @@ export default function TestRunner({
   const router = useRouter();
   const key = storageKey(test.id);
 
-  // Load any saved progress for this test (survives refresh / lost internet / closed tab)
-  const initial = (() => {
+  // Load any saved progress for this test (survives refresh / lost internet / closed tab) -
+  // but only for an attempt that has NOT been submitted yet. After a submit, a retake starts fresh.
+  const [initial] = useState<SavedProgress | null>(() => {
     if (typeof window === "undefined") return null;
     try {
       const raw = window.localStorage.getItem(key);
-      return raw ? (JSON.parse(raw) as SavedProgress) : null;
+      if (!raw) return null;
+      const saved = JSON.parse(raw) as SavedProgress;
+      const submittedAt = Number(window.localStorage.getItem(submittedKey(test.id)) || 0);
+      const startedAt = (saved.endsAt || 0) - test.duration_minutes * 60 * 1000;
+      if (submittedAt && submittedAt >= startedAt) {
+        window.localStorage.removeItem(key);
+        return null;
+      }
+      return saved;
     } catch {
       return null;
     }
-  })();
+  });
 
   const [currentIndex, setCurrentIndex] = useState(initial?.currentIndex || 0);
   const [answers, setAnswers] = useState<Record<string, "A" | "B" | "C" | "D">>(
@@ -82,6 +97,7 @@ export default function TestRunner({
 
   // Autosave on every change - purely local, so it keeps working with no internet at all
   useEffect(() => {
+    if (submittedRef.current) return; // never save again once the test is submitted
     try {
       const progress: SavedProgress = {
         answers,
@@ -115,6 +131,16 @@ export default function TestRunner({
     return () => window.removeEventListener("beforeunload", beforeUnload);
   }, []);
 
+  // If the browser brings back a frozen copy of this page after the test was submitted
+  // (back button), reload it so the student never sees the old answers again.
+  useEffect(() => {
+    function onPageShow(e: PageTransitionEvent) {
+      if (e.persisted && submittedRef.current) window.location.reload();
+    }
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
   const handleSubmit = useCallback(async () => {
     if (submittedRef.current) return;
     pendingSubmitRef.current = true;
@@ -135,6 +161,7 @@ export default function TestRunner({
         pendingSubmitRef.current = false;
         setPendingSubmit(false);
         try {
+          window.localStorage.setItem(submittedKey(test.id), String(Date.now()));
           window.localStorage.removeItem(key);
         } catch {}
         router.push(`/test/${test.id}/result/${data.attemptId}`);

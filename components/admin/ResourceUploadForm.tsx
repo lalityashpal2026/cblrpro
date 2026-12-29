@@ -3,7 +3,13 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-export default function ResourceUploadForm() {
+export default function ResourceUploadForm({
+  audience = "public",
+}: {
+  // "public" = main website Resource page (no login), "students" = Student Dashboard Resources
+  audience?: "public" | "students";
+}) {
+  const isStudents = audience === "students";
   const router = useRouter();
   const formRef = useRef<HTMLFormElement>(null);
   const [title, setTitle] = useState("");
@@ -24,6 +30,7 @@ export default function ResourceUploadForm() {
     const formData = new FormData();
     formData.append("title", title);
     formData.append("description", description);
+    formData.append("audience", audience);
     formData.append("file", file);
 
     const res = await fetch("/api/admin/resources", {
@@ -47,7 +54,18 @@ export default function ResourceUploadForm() {
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} className="card space-y-4 p-6">
-      <h2 className="text-lg font-semibold text-slate-900">Upload a Notification / Document</h2>
+      <h2 className="text-lg font-semibold text-slate-900">
+        {isStudents ? "Upload to Student Dashboard" : "Upload to Main Website"}
+      </h2>
+      <p
+        className={`rounded-lg px-3 py-2 text-xs font-medium ${
+          isStudents ? "bg-purple-50 text-purple-700" : "bg-brand-50 text-brand-700"
+        }`}
+      >
+        {isStudents
+          ? "Shown only to logged-in students, inside their Dashboard > Resources."
+          : "Shown to every visitor on the main website Resource page, without login."}
+      </p>
 
       <div>
         <label className="label-field">Title</label>

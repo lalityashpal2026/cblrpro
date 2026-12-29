@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
-
-const BUCKET = "resources";
+import { bucketFor, parseAudience } from "@/lib/resources";
 
 async function requireAdmin() {
   const supabase = createClient();
@@ -48,12 +47,14 @@ export async function DELETE(request: Request, { params }: { params: { id: strin
 
   const { data: resource } = await admin
     .from("resources")
-    .select("storage_path")
+    .select("storage_path, audience")
     .eq("id", params.id)
     .single();
 
   if (resource?.storage_path) {
-    await admin.storage.from(BUCKET).remove([resource.storage_path]).catch(() => {});
+    // remove the file from whichever bucket this resource was uploaded to
+    const bucket = bucketFor(parseAudience(resource.audience));
+    await admin.storage.from(bucket).remove([resource.storage_path]).catch(() => {});
   }
 
   const { error } = await admin.from("resources").delete().eq("id", params.id);

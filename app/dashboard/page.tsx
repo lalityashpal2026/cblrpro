@@ -62,6 +62,13 @@ export default async function DashboardPage() {
     }
   });
 
+  // number of student-only documents available (shown on the Resources card)
+  const { count: studentResourceCount } = await supabase
+    .from("resources")
+    .select("id", { count: "exact", head: true })
+    .eq("is_published", true)
+    .eq("audience", "students");
+
   return (
     <>
       <Navbar />
@@ -132,6 +139,26 @@ export default async function DashboardPage() {
               Once you activate a plan, all tests will show up here.
             </p>
           )}
+        </div>
+
+        <div className="mt-8">
+          <Link
+            href="/dashboard/resources"
+            className="card flex flex-col gap-1 border-l-4 border-l-purple-500 p-6 transition hover:border-brand-300 hover:shadow-md"
+          >
+            <div className="flex items-center justify-between">
+              <h3 className="text-base font-semibold text-slate-900">📚 Resources</h3>
+              <span className="inline-flex rounded-full bg-purple-50 px-2.5 py-1 text-xs font-medium text-purple-700">
+                {studentResourceCount ?? 0}
+              </span>
+            </div>
+            <p className="text-sm text-slate-500">
+              Study material, notes and documents shared by Aspire Academy for students.
+            </p>
+            <span className="mt-3 text-sm font-medium text-brand-600">
+              {(studentResourceCount ?? 0) > 0 ? "View resources →" : "Coming soon"}
+            </span>
+          </Link>
         </div>
       </main>
       <Footer />

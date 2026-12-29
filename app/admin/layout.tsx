@@ -41,7 +41,8 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <nav className="hidden items-center gap-6 md:flex">
             <Link href="/admin" className="text-sm font-medium text-slate-600 hover:text-brand-600">Tests</Link>
             <Link href="/admin/inquiries" className="text-sm font-medium text-slate-600 hover:text-brand-600">Inquiries</Link>
-            <Link href="/admin/resources" className="text-sm font-medium text-slate-600 hover:text-brand-600">Resources</Link>
+            <Link href="/admin/resources" className="text-sm font-medium text-slate-600 hover:text-brand-600">Resource (Website)</Link>
+            <Link href="/admin/student-resources" className="text-sm font-medium text-slate-600 hover:text-brand-600">Resources (Students)</Link>
             <Link href="/admin/settings" className="text-sm font-medium text-slate-600 hover:text-brand-600">Settings</Link>
             <Link href="/dashboard" className="text-sm font-medium text-slate-600 hover:text-brand-600">Student View</Link>
           </nav>

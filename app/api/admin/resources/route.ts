@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
-
-const BUCKET = "resources";
+import { bucketFor, parseAudience } from "@/lib/resources";
 
 async function requireAdmin() {
   const supabase = createClient();
@@ -32,6 +31,9 @@ export async function POST(request: Request) {
   const title = (formData.get("title") as string) || "";
   const description = (formData.get("description") as string) || "";
   const file = formData.get("file") as File | null;
+  // "public" = main website Resource page, "students" = Student Dashboard Resources
+  const audience = parseAudience(formData.get("audience"));
+  const BUCKET = bucketFor(audience);
 
   if (!title.trim() || !file) {
     return NextResponse.json({ error: "Title and a file are both required" }, { status: 400 });
@@ -45,7 +47,8 @@ export async function POST(request: Request) {
 
   // Make sure the storage bucket exists - safe to call every time, errors if it
   // already exists are ignored.
-  await admin.storage.createBucket(BUCKET, { public: true }).catch(() => {});
+  // Public list -> public bucket. Student list -> private bucket (no open link).
+  await admin.storage.createBucket(BUCKET, { public: audience === "public" }).catch(() => {});
 
   const ext = (file.name.split(".").pop() || "pdf").toLowerCase().replace(/[^a-z0-9]/g, "");
   const safeName = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext || "pdf"}`;
@@ -66,8 +69,10 @@ export async function POST(request: Request) {
     .insert({
       title: title.trim(),
       description: description.trim() || null,
-      file_url: urlData.publicUrl,
+      // student files have no permanent link; a signed link is made when they are viewed
+      file_url: audience === "public" ? urlData.publicUrl : "",
       storage_path: safeName,
+      audience,
     })
     .select()
     .single();

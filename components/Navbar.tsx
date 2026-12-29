@@ -56,7 +56,7 @@ export default function Navbar() {
             Syllabus
           </Link>
           <Link href="/resources" className="text-sm font-medium text-slate-600 hover:text-brand-600">
-            Resources
+            Resource
           </Link>
           <Link href="/about" className="text-sm font-medium text-slate-600 hover:text-brand-600">
             About
@@ -104,7 +104,7 @@ export default function Navbar() {
             <Link href="/" className="py-1 text-sm font-medium text-slate-700">Home</Link>
             <Link href="/#pricing" className="py-1 text-sm font-medium text-slate-700">Plans</Link>
             <Link href="/syllabus" className="py-1 text-sm font-medium text-slate-700">Syllabus</Link>
-            <Link href="/resources" className="py-1 text-sm font-medium text-slate-700">Resources</Link>
+            <Link href="/resources" className="py-1 text-sm font-medium text-slate-700">Resource</Link>
             <Link href="/about" className="py-1 text-sm font-medium text-slate-700">About</Link>
             <Link href="/contact" className="py-1 text-sm font-medium text-slate-700">Contact</Link>
             <div className="mt-2 flex gap-3">

@@ -12,19 +12,33 @@ export const metadata: Metadata = {
 
 export default async function ResourcesPage() {
   const supabase = createClient();
-  const { data: resources } = await supabase
+  const { data: publicRows, error } = await supabase
     .from("resources")
     .select("*")
     .eq("is_published", true)
+    .eq("audience", "public") // student-only documents never appear on the public page
     .order("display_order", { ascending: true })
     .order("created_at", { ascending: false });
+
+  // Safety net: until migration 6 has been run in Supabase the "audience" column does not exist
+  // and the query above fails. Every document is public at that point, so show them all.
+  let resources = publicRows;
+  if (error) {
+    const fallback = await supabase
+      .from("resources")
+      .select("*")
+      .eq("is_published", true)
+      .order("display_order", { ascending: true })
+      .order("created_at", { ascending: false });
+    resources = fallback.data;
+  }
 
   return (
     <>
       <Navbar />
       <main className="container-page py-12">
         <div className="mx-auto max-w-3xl">
-          <h1 className="text-3xl font-bold text-slate-900">Resources &amp; Notifications</h1>
+          <h1 className="text-3xl font-bold text-slate-900">Resource &amp; Notifications</h1>
           <p className="mt-3 text-slate-600 leading-relaxed">
             Exam notifications, circulars, and important documents for CBLR / Customs Broker
             exam students — updated from time to time by Aspire Academy.

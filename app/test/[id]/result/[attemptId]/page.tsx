@@ -1,7 +1,7 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ResultTabs from "@/components/ResultTabs";
 import { createClient } from "@/lib/supabase/server";
 
 // CBLR paper: 150 questions x 3 marks = 450 marks. No negative marking.
@@ -63,67 +63,135 @@ const TONES: Record<
   },
 };
 
-// Donut meter: green / red / amber arcs sized by count, score in the centre.
-function ScoreMeter({
-  score,
+// Half-dial gauge: 0 on the left, total marks (450) on the right, needle shows the score.
+const CX = 170;
+const CY = 170;
+const R = 110;
+const BAND = 22;
+
+function pt(r: number, deg: number) {
+  const rad = (deg * Math.PI) / 180;
+  return { x: CX + r * Math.cos(rad), y: CY + r * Math.sin(rad) };
+}
+
+// Arc along the top half: 180deg = left end, 360deg = right end.
+function arc(r: number, fromDeg: number, toDeg: number) {
+  const a = pt(r, fromDeg);
+  const b = pt(r, toDeg);
+  const large = toDeg - fromDeg > 180 ? 1 : 0;
+  return `M ${a.x.toFixed(2)} ${a.y.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${b.x.toFixed(2)} ${b.y.toFixed(2)}`;
+}
+
+function ScoreGauge({
   marks,
   totalMarks,
-  correct,
-  wrong,
-  skipped,
+  percent,
 }: {
-  score: number;
   marks: number;
   totalMarks: number;
-  correct: number;
-  wrong: number;
-  skipped: number;
+  percent: number;
 }) {
-  const total = correct + wrong + skipped || 1;
-  const R = 78;
-  const C = 2 * Math.PI * R;
-  const segs = [
-    { n: correct, color: "#4ade80" },
-    { n: wrong, color: "#f87171" },
-    { n: skipped, color: "#fcd34d" },
-  ].filter((s) => s.n > 0);
-  const gap = segs.length > 1 ? 4 : 0;
-  let offset = 0;
+  const frac = totalMarks > 0 ? Math.min(Math.max(marks / totalMarks, 0), 1) : 0;
+  const rotate = 180 * frac; // needle is drawn pointing at 0 (left); this turns it clockwise
+  const fillSweep = frac > 0 ? Math.max(180 * frac, 2) : 0;
+  const needleLen = R - 6;
+
+  const ticks = Array.from({ length: 21 }, (_, i) => ({ i, deg: 180 + 9 * i, major: i % 4 === 0 }));
+  const labels = Array.from({ length: 6 }, (_, i) => ({
+    i,
+    deg: 180 + 36 * i,
+    value: Math.round((totalMarks * i) / 5),
+  }));
 
   return (
     <div
-      className="relative mx-auto mt-6 h-56 w-56 rounded-full bg-white/10 p-2 shadow-inner"
+      className="mx-auto mt-4 w-full max-w-md"
       role="img"
-      aria-label={`Marks ${marks} out of ${totalMarks} (${score}%): ${correct} correct, ${wrong} incorrect, ${skipped} not attempted`}
+      aria-label={`Marks ${marks} out of ${totalMarks} (${percent}%)`}
     >
-      <svg viewBox="0 0 200 200" className="h-full w-full -rotate-90">
-        <circle cx="100" cy="100" r={R} fill="none" stroke="rgba(255,255,255,0.18)" strokeWidth="20" />
-        {segs.map((s, i) => {
-          const len = (s.n / total) * C;
-          const dash = Math.max(len - gap, 0.5);
-          const el = (
-            <circle
-              key={i}
-              cx="100"
-              cy="100"
-              r={R}
-              fill="none"
-              stroke={s.color}
-              strokeWidth="20"
-              strokeDasharray={`${dash} ${C - dash}`}
-              strokeDashoffset={-offset}
+      <svg viewBox="0 0 340 196" className="w-full">
+        <defs>
+          <linearGradient id="gaugeBand" gradientUnits="userSpaceOnUse" x1={CX - R} y1="0" x2={CX + R} y2="0">
+            <stop offset="0" stopColor="#ef4444" />
+            <stop offset="0.5" stopColor="#fbbf24" />
+            <stop offset="1" stopColor="#22c55e" />
+          </linearGradient>
+        </defs>
+
+        {/* full scale, dimmed */}
+        <path d={arc(R, 180, 360)} fill="none" stroke="url(#gaugeBand)" strokeWidth={BAND} opacity="0.28" />
+        {/* the part the student has scored, bright */}
+        {fillSweep > 0 && (
+          <path d={arc(R, 180, 180 + fillSweep)} fill="none" stroke="url(#gaugeBand)" strokeWidth={BAND} />
+        )}
+
+        {ticks.map((t) => {
+          const p1 = pt(R + 16, t.deg);
+          const p2 = pt(R + (t.major ? 28 : 22), t.deg);
+          return (
+            <line
+              key={t.i}
+              x1={p1.x}
+              y1={p1.y}
+              x2={p2.x}
+              y2={p2.y}
+              stroke={t.major ? "#a1a1aa" : "#52525b"}
+              strokeWidth={t.major ? 2 : 1.5}
+              strokeLinecap="round"
             />
           );
-          offset += len;
-          return el;
         })}
+
+        {labels.map((l) => {
+          const p = pt(R + 44, l.deg);
+          return (
+            <text
+              key={l.i}
+              x={p.x}
+              y={p.y}
+              textAnchor="middle"
+              dominantBaseline="central"
+              fontSize="13"
+              fontWeight="700"
+              fill="#d4d4d8"
+            >
+              {l.value}
+            </text>
+          );
+        })}
+
+        {/* needle: sweeps from 0 to the score when the page opens */}
+        <g transform={`rotate(${rotate} ${CX} ${CY})`}>
+          <polygon
+            points={`${CX},${CY - 7} ${CX - needleLen},${CY} ${CX},${CY + 7}`}
+            fill="#f4f4f5"
+            stroke="#18181b"
+            strokeWidth="1"
+            strokeLinejoin="round"
+          />
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            from={`0 ${CX} ${CY}`}
+            to={`${rotate} ${CX} ${CY}`}
+            dur="1.4s"
+            begin="0s"
+            fill="freeze"
+            calcMode="spline"
+            keyTimes="0;1"
+            keySplines="0.2 0.8 0.2 1"
+          />
+        </g>
+        <circle cx={CX} cy={CY} r="14" fill="#f4f4f5" stroke="#18181b" strokeWidth="2" />
+        <circle cx={CX} cy={CY} r="5" fill="#18181b" />
       </svg>
-      <div className="absolute inset-0 flex flex-col items-center justify-center">
-        <span className="text-5xl font-extrabold leading-none">{marks}</span>
-        <span className="mt-1 text-lg font-bold text-white/90">out of {totalMarks}</span>
-        <span className="mt-1 text-[11px] font-semibold uppercase tracking-wider text-white/80">
-          Marks · {score}%
-        </span>
+
+      <div className="-mt-1 text-center">
+        <div className="text-6xl font-extrabold leading-none tracking-tight">{marks}</div>
+        <div className="mt-2 text-base font-semibold text-zinc-300">out of {totalMarks} marks</div>
+        <div className="mt-3 inline-block rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-zinc-200 ring-1 ring-white/15">
+          {percent}% score
+        </div>
       </div>
     </div>
   );
@@ -189,7 +257,7 @@ function QuestionCard({ a, number, tone }: { a: any; number: number; tone: Tone 
 function Section({ tone, items }: { tone: Tone; items: { a: any; number: number }[] }) {
   const t = TONES[tone];
   return (
-    <section id={t.id} className="mt-10 scroll-mt-24">
+    <section className="mt-8">
       <div className={`flex items-center justify-between rounded-2xl px-5 py-4 shadow-sm ${t.header}`}>
         <div>
           <h2 className="text-lg font-bold">
@@ -263,58 +331,27 @@ export default async function ResultPage({
     <>
       <Navbar />
       <main className="container-page py-10">
-        {/* Score banner */}
-        <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-brand-600 via-indigo-600 to-purple-600 p-8 text-center text-white shadow-lg">
-          <p className="text-sm font-semibold uppercase tracking-wide text-white/80">
-            {(attempt as any).tests?.title}
-          </p>
-
-          <ScoreMeter
-            score={attempt.score}
-            marks={marks}
-            totalMarks={totalMarks}
-            correct={attempt.correct_count}
-            wrong={attempt.wrong_count}
-            skipped={attempt.unattempted_count}
-          />
-
-          {/* Below the meter, right side: Correct, Not Attempted, and Incorrect in the far corner. Tap to jump. */}
-          <div className="mt-6 flex justify-center gap-3 text-sm sm:justify-end">
-            <a
-              href="#correct"
-              className="w-28 rounded-xl border-b-4 border-green-500 bg-white/95 p-3 text-center shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:w-36"
-            >
-              <div className="text-2xl font-extrabold text-green-600">{attempt.correct_count}</div>
-              <div className="font-medium text-green-700">Correct</div>
-            </a>
-            <a
-              href="#skipped"
-              className="w-28 rounded-xl border-b-4 border-amber-400 bg-white/95 p-3 text-center shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:w-36"
-            >
-              <div className="text-2xl font-extrabold text-amber-600">{attempt.unattempted_count}</div>
-              <div className="font-medium leading-tight text-amber-700">Not Attempted</div>
-            </a>
-            <a
-              href="#wrong"
-              className="w-28 rounded-xl border-b-4 border-red-500 bg-white/95 p-3 text-center shadow-sm transition hover:-translate-y-0.5 hover:bg-white sm:w-36"
-            >
-              <div className="text-2xl font-extrabold text-red-600">{attempt.wrong_count}</div>
-              <div className="font-medium text-red-700">Incorrect</div>
-            </a>
-          </div>
-
-          <Link
-            href="/dashboard"
-            className="mt-8 inline-flex items-center justify-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-brand-700 shadow-sm transition hover:bg-brand-50"
-          >
-            Back To Dashboard
-          </Link>
-        </div>
-
-        {/* Same order as the tiles above: Correct, Not Attempted, Incorrect. Each question shows its explanation. */}
-        <Section tone="correct" items={correctItems} />
-        <Section tone="skipped" items={skippedItems} />
-        <Section tone="wrong" items={wrongItems} />
+        {/* Score banner with three tabs (Correct / Not Attempted / Incorrect); only the chosen list is shown. */}
+        <ResultTabs
+          title={(attempt as any).tests?.title || ""}
+          gauge={
+            <ScoreGauge
+              marks={marks}
+              totalMarks={totalMarks}
+              percent={Number(Number(attempt.score).toFixed(1))}
+            />
+          }
+          counts={{
+            correct: attempt.correct_count,
+            skipped: attempt.unattempted_count,
+            wrong: attempt.wrong_count,
+          }}
+          panels={{
+            correct: <Section tone="correct" items={correctItems} />,
+            skipped: <Section tone="skipped" items={skippedItems} />,
+            wrong: <Section tone="wrong" items={wrongItems} />,
+          }}
+        />
       </main>
       <Footer />
     </>

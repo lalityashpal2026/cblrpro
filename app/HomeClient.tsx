@@ -180,7 +180,7 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
             ) : (
               <Link href="/resources" onClick={() => setMenuOpen(false)}>Resource</Link>
             )}
-            <a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a>
+            <Link href="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
           </nav>
           {user ? (
             <div className="lp-nav-user">

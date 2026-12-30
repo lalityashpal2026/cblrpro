@@ -332,7 +332,7 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
                 <li>8 Full-Length CBT Mock Tests (+3/-1)</li>
                 <li>Previous Year Question Papers (2019–2026) Included</li>
                 <li>Free Study Material Included</li>
-                <li>Doubt Session & Telegram Group</li>
+                <li>Total 3000 MCQs with Solutions</li>
               </ul>
               {!user ? (
                 <button

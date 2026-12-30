@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import Razorpay from "razorpay";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { getPlan } from "@/lib/plans";
 import { parsePositiveInt } from "@/lib/pricing";
 
@@ -45,8 +45,12 @@ export async function POST(request: Request) {
     notes: { user_id: user.id, plan_key: plan.key },
   });
 
-  // Save a "pending" row so we can verify + update it after payment
-  await supabase.from("subscriptions").insert({
+  // Save a "pending" row so we can verify + update it after payment.
+  // Uses the admin (service role) client because the subscriptions table's
+  // RLS policies only cover SELECT — there is no INSERT policy for the
+  // logged-in user, so this write would otherwise fail silently.
+  const admin = createAdminClient();
+  const { error: insertError } = await admin.from("subscriptions").insert({
     user_id: user.id,
     plan_name: plan.name,
     plan_type: plan.key,
@@ -54,6 +58,10 @@ export async function POST(request: Request) {
     razorpay_order_id: order.id,
     status: "pending",
   });
+
+  if (insertError) {
+    return NextResponse.json({ error: "Could not start checkout. Please try again." }, { status: 500 });
+  }
 
   return NextResponse.json({
     orderId: order.id,

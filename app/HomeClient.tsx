@@ -230,11 +230,13 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
             <h3>Student Dashboard Access</h3>
             <p>Create your free account to save mock test scores, track syllabus progress, and unlock Pro video modules.</p>
             <ul className="lp-check-list">
+              <li>Total 3000 MCQs with Solutions</li>
               <li>8 Full-Length CBT Mock Tests (+3/-1)</li>
               <li>Sectional Mock Tests Included</li>
               <li>Previous Year Question Papers (2019–2026) Included</li>
+              <li>Regulation 6(7) Chapter-wise Notes</li>
               <li>Free Study Material Included</li>
-              <li>Total 3000 MCQs with Solutions</li>
+              <li>Instant Score & Rank Analytics</li>
             </ul>
             {!user ? (
               <>

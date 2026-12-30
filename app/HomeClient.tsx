@@ -331,7 +331,7 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
               <ul className="lp-check-list">
                 <li>8 Full-Length CBT Mock Tests (+3/-1)</li>
                 <li>Previous Year Question Papers (2019–2026) Included</li>
-                <li>Chapter-wise Bare Act Summaries</li>
+                <li>Free Study Material Included</li>
                 <li>Live Doubt Sessions & WhatsApp Group</li>
               </ul>
               {!user ? (

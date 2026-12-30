@@ -11,7 +11,7 @@ export const PLANS = {
     features: [
       "8 Full-Length CBT Mock Tests (+3/-1)",
       "Previous Year Question Papers (2019–2026) Included",
-      "Chapter-wise Bare Act Summaries",
+      "Free Study Material Included",
       "Live Doubt Sessions & WhatsApp Group",
     ],
   },

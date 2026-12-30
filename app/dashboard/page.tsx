@@ -5,7 +5,12 @@ import { createClient } from "@/lib/supabase/server";
 import LogoutButton from "@/components/LogoutButton";
 import { PLANS } from "@/lib/plans";
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams?: { payment?: string };
+}) {
+  const paymentSuccess = searchParams?.payment === "success";
   const supabase = createClient();
   const {
     data: { user },
@@ -86,6 +91,18 @@ export default async function DashboardPage() {
           </div>
           <LogoutButton />
         </div>
+
+        {paymentSuccess && hasAccess && (
+          <div className="card mt-6 flex items-center gap-3 border-green-200 bg-green-50 p-5">
+            <span className="text-2xl">🎉</span>
+            <div>
+              <h3 className="font-semibold text-green-900">Thank you for buying — your plan is now active!</h3>
+              <p className="mt-0.5 text-sm text-green-800">
+                All tests for your plan are unlocked below. All the best for your preparation!
+              </p>
+            </div>
+          </div>
+        )}
 
         {!hasAccess && (
           <div className="card mt-6 flex flex-col items-start gap-4 border-amber-200 bg-amber-50 p-6 sm:flex-row sm:items-center sm:justify-between">

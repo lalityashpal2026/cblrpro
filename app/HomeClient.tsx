@@ -228,7 +228,7 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
           </div>
           <div className="lp-hero-card">
             <h3>Student Dashboard Access</h3>
-            <p>Create your free account to save mock test scores, track syllabus progress, and unlock Pro video modules.</p>
+            <p>Create your free account to save mock test scores, track syllabus progress, and unlock F-Card Pro.</p>
             <ul className="lp-check-list">
               <li>Total 3000 MCQs with Solutions</li>
               <li>8 Full-Length CBT Mock Tests (+3/-1)</li>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 export default function NewTestPage() {
@@ -10,8 +10,17 @@ export default function NewTestPage() {
   const [examType, setExamType] = useState("both");
   const [duration, setDuration] = useState(150);
   const [isFree, setIsFree] = useState(false);
+  const [folderName, setFolderName] = useState("");
+  const [existingFolders, setExistingFolders] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    fetch("/api/admin/test-folders")
+      .then((res) => res.json())
+      .then((data) => setExistingFolders(data.folders || []))
+      .catch(() => {});
+  }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -27,6 +36,7 @@ export default function NewTestPage() {
         exam_type: examType,
         duration_minutes: duration,
         is_free: isFree,
+        folder_name: folderName,
       }),
     });
     const data = await res.json();
@@ -69,6 +79,30 @@ export default function NewTestPage() {
             <option value="previous_year">Previous Year Paper</option>
           </select>
         </div>
+
+        {category === "sectional" && (
+          <div>
+            <label className="label-field">Folder (Section)</label>
+            <input
+              type="text"
+              list="folder-suggestions"
+              className="input-field"
+              value={folderName}
+              onChange={(e) => setFolderName(e.target.value)}
+              placeholder="e.g. Customs Act, FTP, Valuation..."
+            />
+            <datalist id="folder-suggestions">
+              {existingFolders.map((f) => (
+                <option key={f} value={f} />
+              ))}
+            </datalist>
+            <p className="mt-1 text-xs text-slate-400">
+              Tests with the same folder name show up together under Sectional Tests. Type an
+              existing folder&apos;s name to add this test to it, or a new name to start a new
+              folder. Leave blank to keep it outside any folder.
+            </p>
+          </div>
+        )}
 
         <div>
           <label className="label-field">Which Plan Can See This Test</label>

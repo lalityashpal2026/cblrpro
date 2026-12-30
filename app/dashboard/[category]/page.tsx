@@ -70,6 +70,16 @@ export default async function DashboardCategoryPage({
     }
   });
 
+  // Sectional Tests are organised into folders (sections) chosen by the
+  // admin — show one tile per folder here instead of the tests directly.
+  // Combined mocks and Previous Year papers stay as a single flat list.
+  const showFolders = category === "sectional";
+  const folderNames = showFolders
+    ? Array.from(new Set(tests.map((t) => t.folder_name || "General"))).sort((a, b) =>
+        a === "General" ? 1 : b === "General" ? -1 : a.localeCompare(b)
+      )
+    : [];
+
   return (
     <>
       <Navbar />
@@ -94,7 +104,38 @@ export default async function DashboardCategoryPage({
           </div>
         )}
 
-        {tests.length > 0 ? (
+        {showFolders ? (
+          folderNames.length > 0 ? (
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {folderNames.map((folder) => {
+                const countInFolder = tests.filter((t) => (t.folder_name || "General") === folder).length;
+                return (
+                  <Link
+                    key={folder}
+                    href={`/dashboard/sectional/${encodeURIComponent(folder)}`}
+                    className="card flex flex-col gap-1 p-6 transition hover:border-brand-300 hover:shadow-md"
+                  >
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-base font-semibold text-slate-900">📁 {folder}</h3>
+                      <span className="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
+                        {countInFolder}
+                      </span>
+                    </div>
+                    <span className="mt-3 text-sm font-medium text-brand-600">Open folder →</span>
+                  </Link>
+                );
+              })}
+            </div>
+          ) : !hasAccess ? (
+            <p className="mt-6 text-sm text-slate-500">
+              Once you activate a plan, folders in this section will show up here.
+            </p>
+          ) : (
+            <p className="mt-6 text-sm text-slate-500">
+              No sectional folders have been added yet. New tests are coming soon.
+            </p>
+          )
+        ) : tests.length > 0 ? (
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {tests.map((test) => {
               const bestAttempt = bestAttemptByTest.get(test.id);

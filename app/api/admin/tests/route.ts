@@ -14,6 +14,10 @@ export async function POST(request: Request) {
       duration_minutes: body.duration_minutes,
       display_order: body.display_order || 0,
       is_free: !!body.is_free,
+      folder_name:
+        body.category === "sectional" && body.folder_name && body.folder_name.trim() !== ""
+          ? body.folder_name.trim()
+          : null,
     })
     .select()
     .single();

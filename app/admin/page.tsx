@@ -27,6 +27,7 @@ export default async function AdminHomePage() {
             <tr>
               <th className="px-4 py-3">Title</th>
               <th className="px-4 py-3">Category</th>
+              <th className="px-4 py-3">Folder</th>
               <th className="px-4 py-3">Plan</th>
               <th className="px-4 py-3">Free?</th>
               <th className="px-4 py-3">Questions</th>
@@ -40,6 +41,9 @@ export default async function AdminHomePage() {
               <tr key={test.id}>
                 <td className="px-4 py-3 font-medium text-slate-900">{test.title}</td>
                 <td className="px-4 py-3 capitalize text-slate-600">{test.category}</td>
+                <td className="px-4 py-3 text-slate-600">
+                  {test.category === "sectional" ? test.folder_name || "—" : "—"}
+                </td>
                 <td className="px-4 py-3 text-slate-600">
                   {test.exam_type === "fcard" ? "F-Card Only" : test.exam_type === "gcard" ? "G-Card Only" : "Both"}
                 </td>
@@ -66,7 +70,7 @@ export default async function AdminHomePage() {
             ))}
             {(!tests || tests.length === 0) && (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-slate-400">
+                <td colSpan={9} className="px-4 py-8 text-center text-slate-400">
                   No tests yet. Click &quot;Create New Test&quot; above.
                 </td>
               </tr>

@@ -303,21 +303,23 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
             <p>Choose a plan that fits your exam target. Instant activation upon payment.</p>
           </div>
           <div className="lp-pricing-grid">
-            <div className="lp-price-card">
-              <div className="lp-plan-name">Starter (Free)</div>
-              <div className="lp-plan-price">₹0 <span>/ forever</span></div>
-              <ul className="lp-check-list">
-                <li>Syllabus Explorer</li>
-                <li>Basic Study Roadmap PDF</li>
-              </ul>
-              {user ? (
-                <Link href="/dashboard" className="lp-btn lp-btn-outline lp-btn-block">Go To Dashboard</Link>
-              ) : (
-                <button className="lp-btn lp-btn-outline lp-btn-block" onClick={() => setAuthMode("signup")}>
-                  Get Started Free
-                </button>
-              )}
-            </div>
+            {!activeSub && (
+              <div className="lp-price-card">
+                <div className="lp-plan-name">Starter (Free)</div>
+                <div className="lp-plan-price">₹0 <span>/ forever</span></div>
+                <ul className="lp-check-list">
+                  <li>Syllabus Explorer</li>
+                  <li>Basic Study Roadmap PDF</li>
+                </ul>
+                {user ? (
+                  <Link href="/dashboard" className="lp-btn lp-btn-outline lp-btn-block">Go To Dashboard</Link>
+                ) : (
+                  <button className="lp-btn lp-btn-outline lp-btn-block" onClick={() => setAuthMode("signup")}>
+                    Get Started Free
+                  </button>
+                )}
+              </div>
+            )}
 
             <div className="lp-price-card lp-featured">
               <div className="lp-popular-badge">Most Popular</div>
@@ -336,6 +338,10 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
                 >
                   Subscribe — ₹{formatINR(fcardPrice)}
                 </button>
+              ) : activeSub?.plan_type === "fcard_pro" ? (
+                <Link href="/dashboard" className="lp-btn lp-btn-primary lp-btn-block">
+                  ✓ Active — Go To Dashboard
+                </Link>
               ) : (
                 <CheckoutButton
                   planKey="fcard_pro"
@@ -363,6 +369,10 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
                 >
                   Subscribe — ₹{formatINR(gcardPrice)}
                 </button>
+              ) : activeSub?.plan_type === "gcard_fasttrack" ? (
+                <Link href="/dashboard" className="lp-btn lp-btn-outline lp-btn-block">
+                  ✓ Active — Go To Dashboard
+                </Link>
               ) : (
                 <CheckoutButton
                   planKey="gcard_fasttrack"

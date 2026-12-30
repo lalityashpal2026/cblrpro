@@ -329,8 +329,8 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
               <div className="lp-plan-name">F-Card Pro Batch</div>
               <div className="lp-plan-price">₹{formatINR(fcardPrice)} <span>/ {monthsLabel(fcardMonths)}</span></div>
               <ul className="lp-check-list">
-                <li>Complete Regulation 6(7) Video Lectures</li>
-                <li>15 Full-Length CBT Mock Tests (+3/-1)</li>
+                <li>8 Full-Length CBT Mock Tests (+3/-1)</li>
+                <li>Previous Year Question Papers (2019–2026) Included</li>
                 <li>Chapter-wise Bare Act Summaries</li>
                 <li>Live Doubt Sessions & WhatsApp Group</li>
               </ul>

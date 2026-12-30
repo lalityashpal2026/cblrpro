@@ -9,8 +9,8 @@ export const PLANS = {
     durationMonths: 6,
     examType: "fcard" as const,
     features: [
-      "Complete Regulation 6(7) Video Lectures",
-      "15 Full-Length CBT Mock Tests (+3/-1)",
+      "8 Full-Length CBT Mock Tests (+3/-1)",
+      "Previous Year Question Papers (2019–2026) Included",
       "Chapter-wise Bare Act Summaries",
       "Live Doubt Sessions & WhatsApp Group",
     ],

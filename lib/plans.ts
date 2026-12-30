@@ -10,6 +10,7 @@ export const PLANS = {
     examType: "fcard" as const,
     features: [
       "8 Full-Length CBT Mock Tests (+3/-1)",
+      "Sectional Mock Tests Included",
       "Previous Year Question Papers (2019–2026) Included",
       "Free Study Material Included",
       "Total 3000 MCQs with Solutions",
@@ -24,8 +25,9 @@ export const PLANS = {
     features: [
       "Customs Act, Tariff & ICEGATE Essentials",
       "8 G-Card Specific Mock Tests",
+      "Sectional Mock Tests Included",
       "Practical Import/Export Documentation",
-      "Interview Preparation Guide",
+      "Free Study Material Included",
     ],
   },
 };

@@ -330,6 +330,7 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
               <div className="lp-plan-price">₹{formatINR(fcardPrice)} <span>/ {monthsLabel(fcardMonths)}</span></div>
               <ul className="lp-check-list">
                 <li>8 Full-Length CBT Mock Tests (+3/-1)</li>
+                <li>Sectional Mock Tests Included</li>
                 <li>Previous Year Question Papers (2019–2026) Included</li>
                 <li>Free Study Material Included</li>
                 <li>Total 3000 MCQs with Solutions</li>
@@ -362,8 +363,9 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
               <ul className="lp-check-list">
                 <li>Customs Act, Tariff & ICEGATE Essentials</li>
                 <li>8 G-Card Specific Mock Tests</li>
+                <li>Sectional Mock Tests Included</li>
                 <li>Practical Import/Export Documentation</li>
-                <li>Interview Preparation Guide</li>
+                <li>Free Study Material Included</li>
               </ul>
               {user && activeSub?.plan_type === "gcard_fasttrack" ? (
                 <Link href="/dashboard" className="lp-btn lp-btn-outline lp-btn-block">

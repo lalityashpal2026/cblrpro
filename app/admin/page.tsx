@@ -15,6 +15,7 @@ const ADMIN_SECTIONS = [
   { href: "/admin/resources", label: "Resources (Website)", emoji: "🌐", desc: "Public resource links" },
   { href: "/admin/student-resources", label: "Resources (Students)", emoji: "🎓", desc: "Resources for logged-in students" },
   { href: "/admin/settings", label: "Settings", emoji: "⚙️", desc: "Prices, plan duration, site info" },
+  { href: "/dashboard", label: "Student View", emoji: "👀", desc: "See the site as a student sees it" },
 ];
 
 function AdminSectionTiles() {

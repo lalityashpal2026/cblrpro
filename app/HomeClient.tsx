@@ -236,7 +236,7 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
               <li>Previous Year Question Papers (2019–2026) Included</li>
               <li>Regulation 6(7) Chapter-wise Notes</li>
               <li>Free Study Material Included</li>
-              <li>Instant Score & Rank Analytics</li>
+              <li>Instant Score & Explanations</li>
             </ul>
             {!user ? (
               <>

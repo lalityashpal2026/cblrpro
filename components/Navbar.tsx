@@ -64,7 +64,7 @@ export default function Navbar() {
           ) : (
             <Link href="/resources" className={linkClass}>Resource</Link>
           )}
-          <Link href="/blog" className={linkClass}>Blog</Link>
+          {!user && <Link href="/blog" className={linkClass}>Blog</Link>}
         </nav>
 
         <div className="hidden items-center gap-2.5 min-[1101px]:flex">
@@ -111,7 +111,7 @@ export default function Navbar() {
             ) : (
               <Link href="/resources" onClick={close} className={mobileLinkClass}>Resource</Link>
             )}
-            <Link href="/blog" onClick={close} className={mobileLinkClass}>Blog</Link>
+            {!user && <Link href="/blog" onClick={close} className={mobileLinkClass}>Blog</Link>}
             <div className="mt-2 flex gap-3">
               {user ? (
                 <>

@@ -83,8 +83,11 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
       .eq("status", "active")
       .gt("expires_at", new Date().toISOString())
       .order("expires_at", { ascending: false })
-      .maybeSingle()
-      .then(({ data }) => setActiveSub(data));
+      .limit(1)
+      // .maybeSingle() errors out (and silently hides the active plan) if a
+      // student ever ends up with more than one active row — use an array +
+      // take the first instead, so a duplicate row never breaks this check.
+      .then(({ data }) => setActiveSub(data?.[0] ?? null));
   }, [user, supabase]);
 
   function showToast(msg: string) {

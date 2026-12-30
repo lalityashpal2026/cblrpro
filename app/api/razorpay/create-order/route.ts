@@ -24,6 +24,15 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
   }
 
+  // Purchases for G-Card Fast-Track are paused for now — remove this block
+  // to re-enable (also restore the CheckoutButton on the homepage).
+  if (planKey === "gcard_fasttrack") {
+    return NextResponse.json(
+      { error: "This plan is currently unavailable for purchase." },
+      { status: 403 }
+    );
+  }
+
   // Price can be overridden from site_settings (admin editable) else falls back to lib/plans.ts
   const { data: settingsRows } = await supabase
     .from("site_settings")

@@ -365,25 +365,16 @@ export default function HomeClient({ initialSettings = {} }: { initialSettings?:
                 <li>Practical Import/Export Documentation</li>
                 <li>Interview Preparation Guide</li>
               </ul>
-              {!user ? (
-                <button
-                  className="lp-btn lp-btn-outline lp-btn-block"
-                  onClick={() => requireAuthThen(() => {})}
-                >
-                  Subscribe — ₹{formatINR(gcardPrice)}
-                </button>
-              ) : activeSub?.plan_type === "gcard_fasttrack" ? (
+              {user && activeSub?.plan_type === "gcard_fasttrack" ? (
                 <Link href="/dashboard" className="lp-btn lp-btn-outline lp-btn-block">
                   ✓ Active — Go To Dashboard
                 </Link>
               ) : (
-                <CheckoutButton
-                  planKey="gcard_fasttrack"
-                  studentName={profile?.full_name}
-                  studentEmail={user.email}
-                  className="lp-btn lp-btn-outline lp-btn-block"
-                  label={`Subscribe — ₹${formatINR(gcardPrice)}`}
-                />
+                // Purchases for this plan are paused for now — re-enable by
+                // restoring the CheckoutButton block this replaced.
+                <button className="lp-btn lp-btn-outline lp-btn-block" disabled>
+                  Currently Unavailable
+                </button>
               )}
             </div>
           </div>

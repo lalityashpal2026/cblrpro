@@ -56,7 +56,7 @@
 .lp-hero-stats div strong { display: block; font-size: 1.4rem; color: var(--amber); }
 .lp-hero-stats div span { font-size: 0.82rem; color: #cbd5e1; }
 .lp-hero-card { background: var(--white); color: var(--text); padding: 28px; border-radius: var(--radius); box-shadow: 0 20px 40px rgba(0,0,0,0.25); }
-.lp-hero-card h3 { margin-bottom: 8px; color: var(--navy); }
+.lp-hero-card h3 { margin-bottom: 8px; color: var(--navy); font-weight: 800; font-size: 1.25rem; }
 .lp-hero-card p { color: var(--muted); font-size: 0.92rem; margin-bottom: 16px; }
 .lp-check-list { list-style: none; margin-bottom: 20px; }
 .lp-check-list li { padding-left: 24px; position: relative; margin-bottom: 8px; font-size: 0.92rem; }

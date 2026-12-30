@@ -53,6 +53,10 @@ export default function SignupPage() {
             <p className="mt-2 text-sm text-slate-500">
               We&apos;ve sent a verification link to {email}. Click it to activate your account, then log in.
             </p>
+            <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+              Don&apos;t see it? Please check your <strong>Spam / Promotions</strong> folder too, and mark it as
+              &quot;Not spam&quot; — this helps future emails land in your inbox directly.
+            </p>
             <Link href="/login" className="btn-primary mt-6 inline-flex">
               Go To Login
             </Link>

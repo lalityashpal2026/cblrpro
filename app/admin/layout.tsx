@@ -3,6 +3,7 @@ import BrandLogo from "@/components/BrandLogo";
 import Link from "next/link";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import LogoutButton from "@/components/LogoutButton";
+import AdminSectionTiles from "@/components/admin/AdminSectionTiles";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const supabase = createClient();
@@ -42,7 +43,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <LogoutButton />
         </div>
       </header>
-      <main className="container-page py-8">{children}</main>
+      <main className="container-page py-8">
+        <AdminSectionTiles />
+        {children}
+      </main>
     </div>
   );
 }

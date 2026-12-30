@@ -12,7 +12,7 @@ export const PLANS = {
       "8 Full-Length CBT Mock Tests (+3/-1)",
       "Previous Year Question Papers (2019–2026) Included",
       "Free Study Material Included",
-      "Doubt Session & WhatsApp Group",
+      "Doubt Session & Telegram Group",
     ],
   },
   gcard_fasttrack: {

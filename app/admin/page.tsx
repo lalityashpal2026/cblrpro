@@ -4,6 +4,37 @@ import PublishToggle from "@/components/admin/PublishToggle";
 import FreeToggle from "@/components/admin/FreeToggle";
 import DeleteTestButton from "@/components/admin/DeleteTestButton";
 
+// One tile per admin section — lets the admin jump anywhere from the main
+// page body, not just the top nav bar (handy on smaller screens / scroll).
+const ADMIN_SECTIONS = [
+  { href: "/admin", label: "Tests", emoji: "📝", desc: "Create tests, add questions, publish" },
+  { href: "/admin/results", label: "Results", emoji: "📊", desc: "Every student's test scores" },
+  { href: "/admin/grant-subscription", label: "Grant Plan", emoji: "🎁", desc: "Manually activate a plan by email" },
+  { href: "/admin/inquiries", label: "Inquiries", emoji: "📞", desc: "Counselling call requests" },
+  { href: "/admin/blog", label: "Blog", emoji: "✍️", desc: "Write & manage blog posts" },
+  { href: "/admin/resources", label: "Resources (Website)", emoji: "🌐", desc: "Public resource links" },
+  { href: "/admin/student-resources", label: "Resources (Students)", emoji: "🎓", desc: "Resources for logged-in students" },
+  { href: "/admin/settings", label: "Settings", emoji: "⚙️", desc: "Prices, plan duration, site info" },
+];
+
+function AdminSectionTiles() {
+  return (
+    <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+      {ADMIN_SECTIONS.map((s) => (
+        <Link
+          key={s.href}
+          href={s.href}
+          className="card flex flex-col gap-1 p-4 transition hover:border-brand-400 hover:shadow-md"
+        >
+          <span className="text-2xl">{s.emoji}</span>
+          <span className="font-semibold text-slate-900">{s.label}</span>
+          <span className="text-xs text-slate-500">{s.desc}</span>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
 export default async function AdminHomePage() {
   const supabase = createClient();
 
@@ -14,6 +45,8 @@ export default async function AdminHomePage() {
 
   return (
     <div>
+      <AdminSectionTiles />
+
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-slate-900">All Tests</h1>
         <Link href="/admin/tests/new" className="btn-primary">

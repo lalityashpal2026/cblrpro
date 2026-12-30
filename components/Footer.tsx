@@ -66,6 +66,7 @@ export default function Footer() {
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="/#pricing" className={linkClass}>Plans</Link></li>
               <li><Link href="/syllabus" className={linkClass}>Syllabus</Link></li>
+              <li><Link href="/blog" className={linkClass}>Blog</Link></li>
               <li><Link href="/login" className={linkClass}>Student Login</Link></li>
               <li><Link href="/about" className={linkClass}>About Us</Link></li>
               <li><Link href="/contact" className={linkClass}>Contact</Link></li>

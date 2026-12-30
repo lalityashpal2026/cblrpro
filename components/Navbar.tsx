@@ -64,6 +64,7 @@ export default function Navbar() {
           ) : (
             <Link href="/resources" className={linkClass}>Resource</Link>
           )}
+          <Link href="/blog" className={linkClass}>Blog</Link>
           <Link href="/contact" className={linkClass}>Contact</Link>
         </nav>
 
@@ -111,6 +112,7 @@ export default function Navbar() {
             ) : (
               <Link href="/resources" onClick={close} className={mobileLinkClass}>Resource</Link>
             )}
+            <Link href="/blog" onClick={close} className={mobileLinkClass}>Blog</Link>
             <Link href="/contact" onClick={close} className={mobileLinkClass}>Contact</Link>
             <div className="mt-2 flex gap-3">
               {user ? (

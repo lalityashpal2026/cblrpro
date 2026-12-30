@@ -1,12 +1,14 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
-
+// Default social-share preview image (WhatsApp, Instagram, Facebook, Twitter/X,
+// LinkedIn...) for the whole site. Any page can override this by adding its own
+// opengraph-image.tsx in that route's folder; until then, every page shares this
+// one banner. Generated on request by Vercel — no image file to keep in sync.
 export const alt = "Aspire Academy — CBLR Exam 2027 Test Series";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default async function Image() {
+export default function OgImage() {
   return new ImageResponse(
     (
       <div
@@ -15,65 +17,60 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          alignItems: "flex-start",
+          alignItems: "center",
           justifyContent: "center",
-          background: "#0f172a",
-          padding: "80px",
-          fontFamily: "sans-serif",
+          background: "linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%)",
+          fontFamily: "Arial, sans-serif",
         }}
       >
         <div
           style={{
             display: "flex",
+            width: 140,
+            height: 140,
+            borderRadius: "50%",
+            background: "rgba(245, 158, 11, 0.15)",
+            border: "3px solid #f59e0b",
             alignItems: "center",
-            gap: "16px",
-            marginBottom: "40px",
-          }}
-        >
-          <div
-            style={{
-              width: "64px",
-              height: "64px",
-              borderRadius: "16px",
-              background: "#f59e0b",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "28px",
-              fontWeight: 800,
-              color: "#0f172a",
-            }}
-          >
-            AA
-          </div>
-          <div style={{ fontSize: "34px", fontWeight: 700, color: "#ffffff" }}>
-            Aspire Academy
-          </div>
-        </div>
-        <div
-          style={{
-            fontSize: "58px",
-            fontWeight: 800,
-            color: "#ffffff",
-            lineHeight: 1.15,
-            maxWidth: "980px",
-          }}
-        >
-          Crack the CBLR Exam
-        </div>
-        <div
-          style={{
-            fontSize: "58px",
+            justifyContent: "center",
+            fontSize: 56,
             fontWeight: 800,
             color: "#f59e0b",
-            lineHeight: 1.15,
-            marginBottom: "28px",
+            marginBottom: 36,
           }}
         >
-          2027 F-Card &amp; G-Card Test Series
+          AA
         </div>
-        <div style={{ fontSize: "28px", color: "#cbd5e1", display: "flex" }}>
-          150 Questions &nbsp;•&nbsp; 450 Marks &nbsp;•&nbsp; Instant Results
+        <div
+          style={{
+            display: "flex",
+            fontSize: 56,
+            fontWeight: 700,
+            color: "#ffffff",
+          }}
+        >
+          Aspire Academy
+        </div>
+        <div
+          style={{
+            display: "flex",
+            marginTop: 18,
+            fontSize: 30,
+            color: "#f59e0b",
+            fontWeight: 600,
+          }}
+        >
+          CBLR Exam 2027 Test Series
+        </div>
+        <div
+          style={{
+            display: "flex",
+            marginTop: 10,
+            fontSize: 22,
+            color: "#cbd5e1",
+          }}
+        >
+          Sectional Tests · Full-Length Mocks · Previous Year Papers
         </div>
       </div>
     ),
